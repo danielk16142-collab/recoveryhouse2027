@@ -58,7 +58,7 @@ The logo uses **Ruthligos** (brush-signature script, "Recovery House") and **Pop
 
 - **Body, labels, buttons: Poppins Light/Regular**, the logo's own sans. Small labels and buttons are tracked out like "M E D E L L Í N".
 - **Script accent words:** *Mrs Saint Delafield*, a free brush-signature script very close to Ruthligos. If you own a web licence for Ruthligos, we use Ruthligos itself. One word per headline only.
-- **Luxury display serif** for headlines and prices. Three options are shown in `brand/font-options.png`:
+- **Luxury display serif: Italiana (client choice, option B)** for headlines, package names and big statements. Because Italiana's numbers are old-style figures, **prices and other figures use Poppins** (clear lining numbers, tracked like the logo). Options that were shown, in `brand/font-options.png`:
   - **A · Antic Didone** (recommended): thin, high-contrast Didone, like Grand Hotel Vesuvio; calm and elegant, with very clear price numbers.
   - **B · Italiana**: the most delicate and fashion-like, but its numbers use old-style figures (less clear for prices).
   - **C · Gilda Display**: slightly stronger and more classic.
@@ -172,7 +172,7 @@ are added later; none are planned now.
 
 ## 14. Open questions
 
-- **Fonts:** pick A, B or C (`brand/font-options.png`). Do you own a web licence for Ruthligos?
+- ~~Fonts~~: resolved, Italiana + Poppins + brush script. *Still open:* do you own a web licence for Ruthligos?
 
 0. **Team photo:** Casa Momo has a "Hi, I'm Moritz" portrait section. Do you want a "Meet your care team" section with a photo of the owner, nurses or team? If so, I need the photo(s).
 
