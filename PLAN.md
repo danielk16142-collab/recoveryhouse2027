@@ -31,23 +31,24 @@ home), with the bird resting at each step.
 | Reference | Takeaways |
 |---|---|
 | **Grand Hotel Vesuvio** | Logo centred in the header with links split left/right; a permanent **"Book" tab top-right**; thin, elegant serif capitals with **one handwritten script word** ("L'arte dell'*accoglienza*"); soft colour-block sections in a dusty tint; asymmetric photo collages at different sizes; very airy spacing. |
+| **Casa Momo** (animations) | an intro where the name splits apart while the hero photo grows from a small rounded card to full screen; big statement paragraphs whose words brighten one by one as you scroll; arch-topped photos that grow into full-width images; 2-column cards with small icon specs (m², guests); a portrait "Hi, I'm…" section; floating cut-out objects drifting around a line of text ("Feel at home. Beautifully."); letters that roll on hover in the menu; a giant brand-name marquee in the footer; Lenis smooth scrolling. |
 | **Hotel du Tasso** | Headlines mixing capitals with a script word in the middle ("WHERE *time* STOPS", "REFINED *alfresco* DINING"); an outlined "Book now" button; small floating photos around large type; slow, calm reveals; a short poetic tagline ("A poetic sense of place"). |
 
 The script-word idea fits Recovery House especially well because **your logo is already a script**.
 The script accents will echo the logo: "Your *recovery*, our care".
 
-## 3. Palette (your exact brand colours, unchanged)
+## 3. Palette: the logo colours only (client rule)
+
+The reference sites guide style, layout and animation only. **No colour is taken from them.** The palette is the logo's teal and indigo, plus white and light tints of the two brand colours.
 
 | Role | Colour | Use |
 |---|---|---|
 | Brand indigo | `#3E4987` (logo script) | headlines, primary buttons, dark sections |
 | Brand teal | `#00BCBF` (hummingbird) | the hummingbird, hairlines, script words, icons, hover states. **Not for small text:** teal on white is about 2.3:1 contrast, below accessibility minimums |
-| Garden green | about `#29705D` (brand concept, the house's sign) | used sparingly: the wellness section and small details that echo the gardens. *Exact value to confirm* |
-| Deep blue | `#2B5672` (current site) | body text alternative |
 | White | `#FFFFFF` | main background |
 | Teal mist | very light tint of the teal, about `#EEF7F7` | Vesuvio-style colour-block sections (packages, journey) |
 
-Mostly light, with one or two indigo sections (packages highlight, footer). Teal stays an accent,
+Mostly white, with one or two indigo sections (packages highlight, footer). Teal stays an accent,
 never a big fill, which keeps it luxurious instead of "medical".
 
 ## 4. Typography
@@ -91,23 +92,32 @@ page, with hreflang tags. Prices and package names appear in all three languages
 ## 8. Section plan
 
 **Home**
-1. **Hero** (new): slow crossfading photo slideshow (Ken Burns), with a 01/05 counter and progress lines, replacing the video. The hummingbird draws itself; the headline reads "RECOVER IN *peace*" with "Post-operative recovery house in El Poblado, Medellín" underneath. Buttons: *See packages* · *WhatsApp*. Photos: the terrace with a patient, the garden, the lounge, the exterior with its pergola, and the terrace dining area.
+1. **Hero** (new, Casa Momo-style intro): the line draws the heart, which becomes the hummingbird. Then "RECOVERY" and "HOUSE" split apart as a rounded photo card grows from the centre into a full-screen slideshow (slow crossfade + Ken Burns, 01/05 counter), replacing the video. The headline reads "RECOVER IN *peace*" with "Post-operative recovery house in El Poblado, Medellín" underneath. Buttons: *See packages* · *WhatsApp*. Photos: the terrace with a patient, the garden, the lounge, the exterior with its pergola, and the terrace dining area.
 2. **Packages strip** (new): the two packages as elegant cards right below the hero, prices visible.
-3. **Welcome** (restyle): short story, an asymmetric collage of 3 photos (Vesuvio), and the nearby clinics (El Tesoro, Interquirófanos, Intermédical, Quirófanos 2 Sur).
+3. **Statement** (new, Casa Momo): a large paragraph whose words brighten from pale teal to indigo as you scroll: *"Between surgery and home, a space made with love, where you can rest, heal and let go."* Below it, an arch-topped photo of the terrace grows into a full-width image.
+3b. **Welcome** (restyle): short story, an asymmetric collage of 3 photos (Vesuvio), and the nearby clinics (El Tesoro, Interquirófanos, Intermédical, Quirófanos 2 Sur).
 4. **Care** (new): the four services as a numbered list; the photo on the side swaps as you scroll.
 5. **The recovery journey** (new, signature): the hummingbird flight line through Arrival → Surgery day → Recovering at the house → Follow-up visit → Going home.
 6. **The House** (restyle): a horizontal draggable gallery of rooms, gardens and terraces, with a lightbox.
 7. **Wellness** (new): split section with the hyperbaric chamber and IV photos.
-8. **Reviews** (new): large quotes in the display serif with the Google rating.
+8. **Reviews** (new): large quotes in the display serif, on stacked cards that slide over each other (Casa Momo), with the Google rating.
+8b. **"Feel at home. Heal beautifully."** (new, Casa Momo): cut-outs from your own photos (the fruit "flower" plates, a pillow, a cup of soup, a plant) float and drift around the line as you scroll.
 9. **FAQ** (reuse, restyled): animated accordion.
 10. **Final call to action** (indigo section): "Your *recovery* starts here", with WhatsApp and Packages buttons.
-11. **Footer:** logo, WhatsApp, email, Instagram, Facebook, legal links, and "Website by Dany Designs".
+11. **Footer** (indigo): logo, WhatsApp, email, Instagram, Facebook, legal links, and "Website by Dany Designs", with a giant slowly scrolling "Recovery House" marquee in teal (Casa Momo).
 
 The other pages reuse these building blocks so that no two sections in a row share a layout.
 
 ## 9. Effects (motion level: **Signature**)
 
 - [x] Smooth scrolling (Lenis)
+- [x] **Casa Momo intro:** the name splits apart while the hero photo card grows to full screen
+- [x] **Word brightening** on the statement paragraph as you scroll
+- [x] **Arch photo grows** into a full-width image on scroll
+- [x] **Letter-roll hover** on menu links and buttons
+- [x] **Floating cut-out objects** around "Feel at home. Heal beautifully."
+- [x] **Stacked review cards** sliding over each other
+- [x] **Giant footer marquee** of the brand name
 - [x] Hero: slow crossfade + Ken Burns slideshow (I6)
 - [x] Hummingbird stroke-draw entrance (about 1.5s, once per visit, skippable, off with reduced motion)
 - [x] Headline line reveals, with the script word fading in last
@@ -156,6 +166,8 @@ Patients come from the US, Canada (including Quebec Law 25), the EU/UK (GDPR) an
 
 ## 14. Open questions
 
+0. **Team photo:** Casa Momo has a "Hi, I'm Moritz" portrait section. Do you want a "Meet your care team" section with a photo of the owner, nurses or team? If so, I need the photo(s).
+
 1. **Go Headless** link from the Wix dashboard (required to start the Wix side).
 2. **Google reviews:** the link or the reviews themselves. Note: the current site's Testimonials section has no review text, so Google will be the source.
 3. **Wellness add-ons:** show prices for the hyperbaric chamber and IV serums, or "ask us on WhatsApp"?
@@ -164,7 +176,7 @@ Patients come from the US, Canada (including Quebec Law 25), the EU/UK (GDPR) an
 6. **Legal details:** business name, NIT, address, privacy contact, and tracking tools (Google Analytics? Meta pixel?).
 7. **Stay planner:** yes or no?
 8. **Translations:** will someone review the French and Spanish copy, or should I handle it fully?
-9. **Green:** is the green from the brand concept (`#29705D`, the house's sign) part of the brand? If so, do you have its exact code?
+9. ~~Green~~: resolved, logo colours only.
 10. **Butterfly logo:** the concept PDF ends with a gold butterfly "Refresh" logo. I'm assuming it's an old idea and that we keep the hummingbird. Right?
 
 ## Assets received
