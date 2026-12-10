@@ -51,12 +51,18 @@ The reference sites guide style, layout and animation only. **No colour is taken
 Mostly white, with one or two indigo sections (packages highlight, footer). Teal stays an accent,
 never a big fill, which keeps it luxurious instead of "medical".
 
-## 4. Typography
+## 4. Typography: matched to the logo
 
-- **Display:** a thin, high-contrast serif in capitals (proposed: *Italiana* or *Gilda Display*), in the spirit of Vesuvio and Tasso.
-- **Script accent:** a light handwritten script close to the logo's lettering (proposed: *Allura*), used for **one word per headline**, never for full sentences.
-- **Body:** a clean, warm sans-serif (proposed: *Hanken Grotesk*), 18px on desktop.
-- The type scale is generated with the kit's `type_scale.py` and checked against French and Spanish (the longest languages) with `check_type.mjs`.
+The logo uses **Ruthligos** (brush-signature script, "Recovery House") and **Poppins Light**
+(widely tracked geometric sans, "MEDELLÍN"). The site echoes both:
+
+- **Body, labels, buttons: Poppins Light/Regular**, the logo's own sans. Small labels and buttons are tracked out like "M E D E L L Í N".
+- **Script accent words:** *Mrs Saint Delafield*, a free brush-signature script very close to Ruthligos. If you own a web licence for Ruthligos, we use Ruthligos itself. One word per headline only.
+- **Luxury display serif** for headlines and prices. Three options are shown in `brand/font-options.png`:
+  - **A · Antic Didone** (recommended): thin, high-contrast Didone, like Grand Hotel Vesuvio; calm and elegant, with very clear price numbers.
+  - **B · Italiana**: the most delicate and fashion-like, but its numbers use old-style figures (less clear for prices).
+  - **C · Gilda Display**: slightly stronger and more classic.
+- The type scale is generated with `type_scale.py` and checked in FR and ES with `check_type.mjs`. Script descenders get extra space so they never touch the text below.
 
 ## 5. Languages
 
@@ -72,12 +78,12 @@ page, with hreflang tags. Prices and package names appear in all three languages
 | **Packages** (`/packages`) | ★ the most important page: both packages, what's included, prices, transport rules, wellness add-ons, "Reserve on WhatsApp" |
 | **The House** (`/the-house`) | El Poblado residence: rooms, gardens, terraces, dining, location, clinics nearby |
 | **Care & Services** (`/care`) | 24/7 nursing, nutrition, laundry, transportation |
-| **Wellness** (`/wellness`) | hyperbaric chamber + IV serums; ready for the future wellness package |
+| **Wellness** (`/wellness`) | hyperbaric chamber + IV serums, **no prices shown** (special pricing given on request): "Ask for our special price on WhatsApp". Ready for the future wellness package |
 | **Reviews** (`/reviews`) | Google reviews, with a link to your Google profile |
 | **FAQ** (`/faq`) | prices, what to bring, how long to stay, payment, clinics nearby |
 | **Blog** (`/blog`, `/post/...`) | your existing Wix blog posts, same URLs kept for SEO |
-| **Contact** (`/contact`) | WhatsApp, email, El Poblado location (map loads on click). **No form** |
-| **Legal** | Privacy, Cookies, Terms & Conditions (from your current policies page), Medical disclaimer |
+| **Contact** (`/contact`) | WhatsApp, email, "El Poblado, Medellín" only. **No street address and no map pin, for guests' security.** No form |
+| **Legal** | **Same as today:** your current Policies & Conditions page carried over unchanged (translated to FR/ES) |
 
 **Dropped:** the Laureles location, the contact form, Wix Chat, the hero video.
 
@@ -87,7 +93,7 @@ page, with hreflang tags. Prices and package names appear in all three languages
 - **Packages is always one click away:** first menu item, a hero button, a strip right under the hero, and a button at the end of every page.
 - **Mobile:** a sticky bottom bar with **Packages · WhatsApp** on every page.
 - **WhatsApp opens with the message already written,** in the visitor's language and naming the package they clicked. For example: *"Hi! I'm interested in the 20+ days package. My surgery date is: … Clinic: … Number of nights: …"*. People arrive on WhatsApp already informed, as you asked.
-- **(Proposal) Stay planner:** on the Packages page, the visitor picks a package, number of nights and surgery date. It shows the total in COP (and an approximate USD figure, if you want it), then a button sends all of it to WhatsApp. Nothing is emailed or stored. It only writes the WhatsApp message for them.
+- **(Proposal) Stay planner:** (proposal, to confirm) on the Packages page, the visitor picks a package, number of nights and surgery date. It shows the total in COP (and an approximate USD figure, if you want it), then a button sends all of it to WhatsApp. Nothing is emailed or stored. It only writes the WhatsApp message for them.
 
 ## 8. Section plan
 
@@ -134,17 +140,17 @@ Prices and the WhatsApp buttons are never hidden behind an animation. Everything
 ## 10. SEO
 
 - Keywords (to be validated with OpenSEO research): *recovery house Medellín*, *post-op recovery house Medellín*, *casa de recuperación Medellín*, *maison de convalescence Medellín*, *after plastic surgery recovery Colombia*, *hyperbaric chamber Medellín*.
-- Schema: LodgingBusiness (amenities, El Poblado) + FAQPage + Review markup; blog posts as Article.
+- Schema: LodgingBusiness (amenities, area "El Poblado, Medellín" only, no street address) + FAQPage + Review markup; blog posts as Article.
 - Redirects: `/policies-and-conditions` → `/terms`; blog URLs kept exactly as they are.
 - Before launch: a GEO audit for AI search (ChatGPT, Perplexity, Google AI) scoring 68+, plus `llms.txt`.
 - ⚠️ **The OpenSEO connector the kit requires is not connected yet.** Authorise it in claude.ai connector settings, or I'll fall back to manual research.
 
 ## 11. Legal and consent
 
-Patients come from the US, Canada (including Quebec Law 25), the EU/UK (GDPR) and Colombia (Ley 1581).
-- Cookie consent banner (needed as soon as any analytics or Meta pixel is used); every tracking script waits for consent.
-- Privacy policy, Cookies policy, Terms & Conditions (from your current policies page), and a medical disclaimer (we provide recovery care and accommodation, not medical treatment).
-- Needed from you: registered business name, NIT, address, privacy contact, and the tracking tools you use.
+**Client decision: the legal pages stay the same.** The current Policies & Conditions page is carried
+over word for word (EN) and translated to FR/ES, at `/terms` (redirected from `/policies-and-conditions`).
+No new legal text is added. A cookie banner is only needed if tracking tools (Analytics, Meta pixel)
+are added later; none are planned now.
 
 ## 12. Wix setup (existing site, converted)
 
@@ -166,18 +172,20 @@ Patients come from the US, Canada (including Quebec Law 25), the EU/UK (GDPR) an
 
 ## 14. Open questions
 
+- **Fonts:** pick A, B or C (`brand/font-options.png`). Do you own a web licence for Ruthligos?
+
 0. **Team photo:** Casa Momo has a "Hi, I'm Moritz" portrait section. Do you want a "Meet your care team" section with a photo of the owner, nurses or team? If so, I need the photo(s).
 
 1. **Go Headless** link from the Wix dashboard (required to start the Wix side).
 2. **Google reviews:** the link or the reviews themselves. Note: the current site's Testimonials section has no review text, so Google will be the source.
-3. **Wellness add-ons:** show prices for the hyperbaric chamber and IV serums, or "ask us on WhatsApp"?
+3. ~~Wellness prices~~: resolved, no prices; ask on WhatsApp.
 4. **Prices:** 390,000 COP a day (3–19 days) and 370,000 COP a day (20+ days) still correct? Show approximate USD too?
-5. **Address:** show the exact El Poblado address, or only "El Poblado, Medellín"?
-6. **Legal details:** business name, NIT, address, privacy contact, and tracking tools (Google Analytics? Meta pixel?).
+5. ~~Address~~: resolved, "El Poblado, Medellín" only.
+6. ~~Legal~~: resolved, keep the current Policies & Conditions as they are.
 7. **Stay planner:** yes or no?
 8. **Translations:** will someone review the French and Spanish copy, or should I handle it fully?
 9. ~~Green~~: resolved, logo colours only.
-10. **Butterfly logo:** the concept PDF ends with a gold butterfly "Refresh" logo. I'm assuming it's an old idea and that we keep the hummingbird. Right?
+10. ~~Butterfly logo~~: resolved, not used. Hummingbird only.
 
 ## Assets received
 
