@@ -57,7 +57,7 @@ The logo uses **Ruthligos** (brush-signature script, "Recovery House") and **Pop
 (widely tracked geometric sans, "MEDELLÍN"). The site echoes both:
 
 - **Body, labels, buttons: Poppins Light/Regular**, the logo's own sans. Small labels and buttons are tracked out like "M E D E L L Í N".
-- **Script accent words:** *Mrs Saint Delafield*, a free brush-signature script very close to Ruthligos. If you own a web licence for Ruthligos, we use Ruthligos itself. One word per headline only.
+- **Script accent words:** *Mrs Saint Delafield*, a free brush-signature script very close to Ruthligos. **Client owns Ruthligos** (bought with the logo), so we use Ruthligos itself once the font file is supplied (the licence must allow web embedding); Mrs Saint Delafield is the fallback until then. One word per headline only.
 - **Luxury display serif: Italiana (client choice, option B)** for headlines, package names and big statements. Because Italiana's numbers are old-style figures, **prices and other figures use Poppins** (clear lining numbers, tracked like the logo). Options that were shown, in `brand/font-options.png`:
   - **A · Antic Didone** (recommended): thin, high-contrast Didone, like Grand Hotel Vesuvio; calm and elegant, with very clear price numbers.
   - **B · Italiana**: the most delicate and fashion-like, but its numbers use old-style figures (less clear for prices).
@@ -93,7 +93,7 @@ page, with hreflang tags. Prices and package names appear in all three languages
 - **Packages is always one click away:** first menu item, a hero button, a strip right under the hero, and a button at the end of every page.
 - **Mobile:** a sticky bottom bar with **Packages · WhatsApp** on every page.
 - **WhatsApp opens with the message already written,** in the visitor's language and naming the package they clicked. For example: *"Hi! I'm interested in the 20+ days package. My surgery date is: … Clinic: … Number of nights: …"*. People arrive on WhatsApp already informed, as you asked.
-- **(Proposal) Stay planner:** (proposal, to confirm) on the Packages page, the visitor picks a package, number of nights and surgery date. It shows the total in COP (and an approximate USD figure, if you want it), then a button sends all of it to WhatsApp. Nothing is emailed or stored. It only writes the WhatsApp message for them.
+- **No stay planner or price selector** (client decision): packages show their prices and inclusions clearly, and each package has its own WhatsApp button with a prefilled message naming that package.
 
 ## 8. Section plan
 
@@ -168,21 +168,21 @@ are added later; none are planned now.
 
 - **Brand-DNA moves:** the hummingbird draw and flight line (from the logo); script accent words (from the logo's lettering); teal mist sections (from the bird's colour); the garden-house photography as the hero (El Poblado's green terraces).
 - **Different from the last builds:** no cream and gold (Vértice, Velaire); new fonts (Italiana/Gilda, Allura, Hanken Grotesk); a slideshow hero instead of a film, arch or framed card; a centred-logo split navigation.
-- **New for the kit:** a **WhatsApp stay planner / message builder**, the conversion pattern for businesses that sell over WhatsApp instead of forms.
+- **New for the kit:** a **WhatsApp-first conversion pattern**: no forms anywhere; every package and service has its own prefilled WhatsApp message in the visitor's language, plus a persistent Reserve tab and a mobile WhatsApp bar.
 
 ## 14. Open questions
 
-- ~~Fonts~~: resolved, Italiana + Poppins + brush script. *Still open:* do you own a web licence for Ruthligos?
+- ~~Fonts~~: resolved, Italiana + Poppins + brush script. Ruthligos is owned by the client. *Still needed:* the Ruthligos font file (.otf/.ttf/.woff).
 
-0. **Team photo:** Casa Momo has a "Hi, I'm Moritz" portrait section. Do you want a "Meet your care team" section with a photo of the owner, nurses or team? If so, I need the photo(s).
+0. ~~Team section~~: no (the team rotates). Original question: Casa Momo has a "Hi, I'm Moritz" portrait section. Do you want a "Meet your care team" section with a photo of the owner, nurses or team? If so, I need the photo(s).
 
 1. **Go Headless** link from the Wix dashboard (required to start the Wix side).
 2. **Google reviews:** the link or the reviews themselves. Note: the current site's Testimonials section has no review text, so Google will be the source.
 3. ~~Wellness prices~~: resolved, no prices; ask on WhatsApp.
-4. **Prices:** 390,000 COP a day (3–19 days) and 370,000 COP a day (20+ days) still correct? Show approximate USD too?
+4. ~~Prices~~: confirmed, 390,000 COP/day (3–19 days) and 370,000 COP/day (20+ days). **COP only, no USD** (exchange rate too unstable).
 5. ~~Address~~: resolved, "El Poblado, Medellín" only.
 6. ~~Legal~~: resolved, keep the current Policies & Conditions as they are.
-7. **Stay planner:** yes or no?
+7. ~~Stay planner~~: no.
 8. **Translations:** will someone review the French and Spanish copy, or should I handle it fully?
 9. ~~Green~~: resolved, logo colours only.
 10. ~~Butterfly logo~~: resolved, not used. Hummingbird only.
