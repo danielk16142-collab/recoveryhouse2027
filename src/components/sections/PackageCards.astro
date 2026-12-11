@@ -20,7 +20,7 @@ const H = headingLevel;
             <p class="kicker pk-label">{p.label}</p>
             {featured && <p class="pk-badge">{p.featured}</p>}
           </div>
-          <H class="display pk-name">{p.name.split(/(\d+)/).map((part) => (/^\d+$/.test(part) ? <span class="num">{part}</span> : part))}</H>
+          <H class="display pk-name">{p.name.split(/(\d+(?:\s*[–-]\s*\d+)?\+?)/).map((part) => (/^\d/.test(part) ? <span class="num">{part}</span> : part))}</H>
           <p class="pk-price">
             <span class="pk-amount">{p.price}</span>
             <span class="pk-unit">{d.common.cop}<br />{d.common.perDay}</span>

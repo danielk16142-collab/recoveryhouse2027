@@ -28,6 +28,7 @@
   --color-mist: #eef8f8;
   --color-mist-2: #d9f4f4;
   --color-lilac: #b9c0e3;
+  --color-teal-deep: #008e91; /* logo teal, deepened for text on light (3.98:1, large text) */
 
   --radius-lg: 28px;
   --radius-md: 16px;
@@ -119,7 +120,7 @@
     line-height: 1;
     display: inline-block;
     padding-inline: 0.02em 0.06em;
-    color: var(--color-indigo);
+    color: var(--color-teal-deep);
   }
   .on-indigo .script { color: var(--color-teal); }
   /* room for the script's long descenders */
