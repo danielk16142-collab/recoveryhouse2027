@@ -309,11 +309,11 @@ const business = {
   :global(.menu-logo) { height: 54px; width: auto; color: #fff; }
   .menu-close { font-size: 0.875rem; letter-spacing: 0.14em; text-transform: uppercase; min-height: 44px; cursor: pointer; }
   .menu-links { display: flex; flex-direction: column; gap: 0.15rem; padding-block: 2rem; flex: 1; justify-content: center; }
-  .menu-links a { font-family: var(--font-display); font-size: var(--step-4); line-height: 1.15; text-decoration: none; text-transform: uppercase; display: flex; align-items: baseline; gap: 1rem; }
+  .menu-links a { font-family: var(--font-display); font-size: clamp(1.45rem, 5.6vw, 2.6rem); line-height: 1.3; padding-block: 0.3rem; text-decoration: none; text-transform: uppercase; display: flex; align-items: baseline; gap: 1rem; }
   .menu-links a[aria-current="page"] { color: var(--color-mist-2); }
   .menu-num { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.2em; color: var(--color-mist-2); }
   .menu-foot { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; padding-bottom: 6rem; }
-  .lang-lg { font-size: 1rem; gap: 1rem; }
+  .lang-lg { font-size: 0.85rem; gap: 1rem; }
 
   /* Footer */
   .site-footer { padding-top: var(--section); overflow: hidden; }
