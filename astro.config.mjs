@@ -51,9 +51,6 @@ export default defineConfig({
     "/services": "/care",
     "/benefits": "/care",
     "/testimonials": "/",
-    "/post/[...slug]": "/blog/[...slug]",
-    "/fr/post/[...slug]": "/blog/[...slug]",
-    "/es/post/[...slug]": "/blog/[...slug]",
   },
   adapter: wixHostingAdapter(),
 

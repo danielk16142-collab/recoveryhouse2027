@@ -1,22 +1,21 @@
 ---
 // A masonry of photos that opens the lightbox.
-import { Image, getImage } from "astro:assets";
+import Img from "../ui/Img.astro";
 import Icon from "../ui/Icon.astro";
 import type { Lang } from "../../i18n/ui";
 import { t } from "../../i18n/utils";
-import type { Shot } from "../../data/gallery";
+import { large, type Shot } from "../../data/gallery";
 
 interface Props { lang: Lang; shots: Shot[]; lightbox?: boolean }
 const { lang, shots, lightbox = true } = Astro.props;
 const d = t(lang);
-const large = await Promise.all(shots.map((s) => getImage({ src: s.src, width: 2000 })));
 ---
 
 <div class="pg">
   {
-    shots.map((s, i) => (
-      <a href={large[i].src} class="pg-item" data-lb data-alt={s.alt[lang]} data-reveal>
-        <Image src={s.src} alt={s.alt[lang]} widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" class="pg-img" />
+    shots.map((s) => (
+      <a href={large(s.src)} class="pg-item" data-lb data-alt={s.alt[lang]} data-reveal>
+        <Img name={s.src} alt={s.alt[lang]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" class="pg-img" />
       </a>
     ))
   }

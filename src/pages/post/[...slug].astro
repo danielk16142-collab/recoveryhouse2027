@@ -1,0 +1,5 @@
+---
+// Old Wix Editor blog addresses (/post/<slug>, /fr/post/<slug>, /es/post/<slug>) → /blog/<slug>
+const slug = Astro.params.slug ?? "";
+return Astro.redirect(`/blog/${slug}`, 301);
+---

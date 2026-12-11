@@ -1,13 +1,11 @@
 // The house photos (El Poblado only), with alt text per language.
-import type { ImageMetadata } from "astro";
 import type { Lang } from "../i18n/ui";
-const imgs = import.meta.glob<{ default: ImageMetadata }>("../assets/img/*.jpg", { eager: true });
-const img = (name: string) => imgs[`../assets/img/${name}.jpg`].default;
+import images from "./images.json";
 
 type Alt = Record<Lang, string>;
-export type Shot = { src: ImageMetadata; alt: Alt; group: "outdoor" | "rooms" | "spaces" | "food" };
+export type Shot = { src: string; alt: Alt; group: "outdoor" | "rooms" | "spaces" | "food" };
 
-const s = (name: string, group: Shot["group"], en: string, fr: string, es: string): Shot => ({ src: img(name), group, alt: { en, fr, es } });
+const s = (name: string, group: Shot["group"], en: string, fr: string, es: string): Shot => ({ src: name, group, alt: { en, fr, es } });
 
 export const houseShots: Shot[] = [
   s("garden-lawn", "outdoor", "The garden lawn surrounded by trees", "La pelouse du jardin entourée d'arbres", "El jardín rodeado de árboles"),
@@ -44,4 +42,8 @@ export const foodShots: Shot[] = [
   s("fruit-plate", "food", "A fresh fruit plate", "Une assiette de fruits frais", "Un plato de frutas frescas"),
 ];
 
-export { img };
+/** The largest pre-sized file (up to 1600px), for the lightbox. */
+export const large = (name: string) => {
+  const w = (images as Record<string, { widths: number[] }>)[name].widths.filter((x) => x <= 1600).pop();
+  return `/img/${name}-${w}.webp`;
+};

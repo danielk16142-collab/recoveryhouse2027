@@ -1,11 +1,9 @@
 ---
 // Wellness: hyperbaric chamber and IV serums. Prices on request only (client rule).
-import { Image } from "astro:assets";
+import Img from "../ui/Img.astro";
 import Icon from "../ui/Icon.astro";
 import type { Lang } from "../../i18n/ui";
 import { t, wa } from "../../i18n/utils";
-import hyper from "../../assets/img/hyperbaric.jpg";
-import iv from "../../assets/img/iv-therapy.jpg";
 
 interface Props { lang: Lang; h1?: boolean }
 const { lang, h1 = false } = Astro.props;
@@ -16,8 +14,8 @@ const H = h1 ? "h1" : "h2";
 <section class="section wellness on-mist" id="wellness">
   <div class="wrap w-grid">
     <div class="w-media">
-      <div class="w-a" data-clip><Image src={hyper} alt={d.wellness.alts[0]} widths={[480, 800, 1200]} sizes="(max-width: 900px) 70vw, 30vw" class="img-cover" /></div>
-      <div class="w-b" data-clip><Image src={iv} alt={d.wellness.alts[1]} widths={[400, 700]} sizes="(max-width: 900px) 50vw, 20vw" class="img-cover" /></div>
+      <div class="w-a" data-clip><Img name={"hyperbaric"} alt={d.wellness.alts[0]} sizes="(max-width: 900px) 70vw, 30vw" class="img-cover" /></div>
+      <div class="w-b" data-clip><Img name={"iv-therapy"} alt={d.wellness.alts[1]} sizes="(max-width: 900px) 50vw, 20vw" class="img-cover" /></div>
     </div>
     <div class="w-text">
       <p class="kicker muted" data-reveal>{d.wellness.kicker}</p>
@@ -40,7 +38,7 @@ const H = h1 ? "h1" : "h2";
   .w-text { display: grid; gap: 1.5rem; justify-items: start; }
   .w-title { font-size: var(--step-5); margin: 0; }
   .w-list { display: grid; gap: 0; width: 100%; max-width: 30rem; }
-  .w-list li { font-family: var(--font-display); font-size: var(--step-2); padding-block: 0.8rem; border-bottom: 1px solid var(--color-lilac); }
+  .w-list li { font-family: var(--font-sans); font-weight: 400; font-size: var(--step-1); padding-block: 0.8rem; border-bottom: 1px solid var(--color-lilac); }
   .w-price { font-weight: 400; }
   @media (max-width: 900px) { .w-grid { grid-template-columns: 1fr; } }
 </style>

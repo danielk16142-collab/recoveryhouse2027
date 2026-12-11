@@ -1,21 +1,16 @@
 ---
 // Intro hero (Casa Momo-inspired): the hummingbird draws itself, "RECOVER IN | peace" frames a
 // photo card that, on scroll, opens to the full screen as a slow crossfading slideshow.
-import { Image } from "astro:assets";
+import Img from "../ui/Img.astro";
 import Bird from "../brand/Bird.astro";
 import Icon from "../ui/Icon.astro";
 import type { Lang } from "../../i18n/ui";
 import { t, href, wa, waGreeting } from "../../i18n/utils";
-import terraceGuest from "../../assets/img/terrace-guest.jpg";
-import gardenLawn from "../../assets/img/garden-lawn.jpg";
-import loungeGarden from "../../assets/img/lounge-garden.jpg";
-import pergolaHouse from "../../assets/img/pergola-house.jpg";
-import terraceDining from "../../assets/img/terrace-dining.jpg";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
-const slides = [terraceGuest, gardenLawn, loungeGarden, pergolaHouse, terraceDining];
+const slides = ["terrace-guest", "garden-lawn", "lounge-garden", "pergola-house", "terrace-dining"];
 ---
 
 <section class="hero" data-hero data-lang={lang}>
@@ -24,10 +19,10 @@ const slides = [terraceGuest, gardenLawn, loungeGarden, pergolaHouse, terraceDin
       {
         slides.map((src, i) => (
           <div class="slide" data-slide class:list={[{ "is-on": i === 0 }]}>
-            <Image
-              src={src}
+            <Img
+              name={src}
               alt={d.hero.slides[i]}
-              widths={[640, 960, 1440, 2000, 2400]}
+             
               sizes="100vw"
               loading={i === 0 ? "eager" : "lazy"}
               fetchpriority={i === 0 ? "high" : "auto"}

@@ -321,13 +321,16 @@ function initMotion() {
     });
   });
 
-  /* Floating pebbles around "Feel at home" */
+  /* "Feel at home" pebbles: they grow, float up and fade away as you scroll past */
   $("[data-float]").forEach((el) => {
-    const s = parseFloat(el.dataset.float || "20");
-    gsap.fromTo(el, { y: s * 4 }, {
-      y: -s * 4, ease: "none",
-      scrollTrigger: { trigger: el.closest("section") || el, start: "top bottom", end: "bottom top", scrub: true },
+    const f = parseFloat(el.dataset.float || "20");
+    const small = window.matchMedia("(max-width: 700px)").matches;
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: el.closest("section") || el, start: "top bottom", end: "bottom top", scrub: 0.6 },
+      defaults: { ease: "none" },
     });
+    tl.fromTo(el, { y: f * 5, scale: 0.55, opacity: 0.4 }, { y: -f * (small ? 12 : 9), scale: small ? 1.35 : 1.2, opacity: 1, duration: 0.65 })
+      .to(el, { y: -f * (small ? 20 : 14), scale: small ? 1.5 : 1.3, opacity: 0, duration: 0.35 });
   });
 
   /* Footer marquee */

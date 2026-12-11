@@ -1,16 +1,15 @@
 ---
 // Horizontal house gallery (pinned on desktop, swipe on phones) that opens a lightbox.
-import { Image, getImage } from "astro:assets";
+import Img from "../ui/Img.astro";
 import Icon from "../ui/Icon.astro";
 import type { Lang } from "../../i18n/ui";
 import { t, href } from "../../i18n/utils";
-import { houseShots } from "../../data/gallery";
+import { houseShots, large } from "../../data/gallery";
 
 interface Props { lang: Lang; count?: number; cta?: boolean }
 const { lang, count = 10, cta = true } = Astro.props;
 const d = t(lang);
 const shots = houseShots.slice(0, count);
-const large = await Promise.all(shots.map((s) => getImage({ src: s.src, width: 2000 })));
 ---
 
 <section class="gallery" id="the-house" data-hscroll>
@@ -23,8 +22,8 @@ const large = await Promise.all(shots.map((s) => getImage({ src: s.src, width: 2
     </div>
     {
       shots.map((s, i) => (
-        <a href={large[i].src} class:list={["g-item", `g-${i % 3}`]} data-lb data-alt={s.alt[lang]}>
-          <Image src={s.src} alt={s.alt[lang]} widths={[480, 800, 1200]} sizes="(max-width: 900px) 80vw, 34vw" class="img-cover" />
+        <a href={large(s.src)} class:list={["g-item", `g-${i % 3}`]} data-lb data-alt={s.alt[lang]}>
+          <Img name={s.src} alt={s.alt[lang]} sizes="(max-width: 900px) 80vw, 34vw" class="img-cover" />
         </a>
       ))
     }

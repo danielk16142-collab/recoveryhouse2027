@@ -1,12 +1,11 @@
 ---
-import { Image } from "astro:assets";
+import Img from "../components/ui/Img.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PageHero from "../components/sections/PageHero.astro";
 import Icon from "../components/ui/Icon.astro";
 import type { Lang } from "../i18n/ui";
 import { t, wa, waGreeting, WHATSAPP_DISPLAY, EMAIL, SOCIAL } from "../i18n/utils";
 import { pages } from "../i18n/pages";
-import guest from "../assets/img/terrace-guest.jpg";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -24,7 +23,7 @@ const p = pages[lang].contact;
   <section class="contact-body">
     <div class="wrap c-grid">
       <div class="c-img" data-clip>
-        <Image src={guest} alt={d.hero.slides[0]} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 45vw" class="img-cover" />
+        <Img name={"terrace-guest"} alt={d.hero.slides[0]} sizes="(max-width: 900px) 100vw, 45vw" class="img-cover" />
       </div>
       <dl class="c-list">
         <div data-reveal>
@@ -58,7 +57,7 @@ const p = pages[lang].contact;
   .c-img { aspect-ratio: 4 / 5; border-radius: 999px 999px var(--radius-lg) var(--radius-lg); overflow: hidden; }
   .c-list { display: grid; gap: 0; }
   .c-list > div { padding-block: 1.75rem; border-bottom: 1px solid var(--color-border); display: grid; gap: 0.6rem; }
-  .c-big { font-family: var(--font-display); font-size: var(--step-3); text-decoration: none; line-height: 1.2; }
+  .c-big { font-family: var(--font-sans); font-weight: 400; font-size: var(--step-2); text-decoration: none; line-height: 1.2; }
   .c-mail { font-size: var(--step-1); text-decoration: none; overflow-wrap: anywhere; }
   .c-big:hover, .c-mail:hover { text-decoration: underline; text-decoration-color: var(--color-teal); text-underline-offset: 6px; }
   .c-note { margin-top: 0.5rem; max-width: 40ch; }

@@ -37,3 +37,5 @@ npm-install.log
 .wrangler/
 dist/
 .wix/
+public/img/
+.claude/shots/

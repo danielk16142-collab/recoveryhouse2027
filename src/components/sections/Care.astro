@@ -1,17 +1,13 @@
 ---
 // Care services: a numbered list; on desktop the picture beside it follows the item you read.
-import { Image } from "astro:assets";
+import Img from "../ui/Img.astro";
 import type { Lang } from "../../i18n/ui";
 import { t } from "../../i18n/utils";
-import nurse from "../../assets/img/nurse-check.jpg";
-import fruit from "../../assets/img/fruit-flower.jpg";
-import room from "../../assets/img/room-white.jpg";
-import steps from "../../assets/img/house-steps.jpg";
 
 interface Props { lang: Lang; h1?: boolean }
 const { lang, h1 = false } = Astro.props;
 const d = t(lang);
-const imgs = [nurse, fruit, room, steps];
+const imgs = ["nurse-check", "fruit-flower", "room-white", "house-steps"];
 const H = h1 ? "h1" : "h2";
 ---
 
@@ -26,7 +22,7 @@ const H = h1 ? "h1" : "h2";
         {
           imgs.map((src, i) => (
             <div class:list={["care-img", { "is-on": i === 0 }]} data-swap-img>
-              <Image src={src} alt={d.care.alts[i]} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 40vw" class="img-cover" />
+              <Img name={src} alt={d.care.alts[i]} sizes="(max-width: 900px) 100vw, 40vw" class="img-cover" />
             </div>
           ))
         }
@@ -41,7 +37,7 @@ const H = h1 ? "h1" : "h2";
                 <p class="care-p">{it.body}</p>
               </div>
               <div class="care-thumb">
-                <Image src={imgs[i]} alt="" widths={[480, 800]} sizes="100vw" class="img-cover" />
+                <Img name={imgs[i]} alt="" sizes="100vw" class="img-cover" />
               </div>
             </li>
           ))
@@ -62,7 +58,7 @@ const H = h1 ? "h1" : "h2";
   .care-item { display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; padding-block: clamp(2.5rem, 5vw, 5rem); border-top: 1px solid var(--color-border); transition: opacity .6s; }
   .care-item:last-child { border-bottom: 1px solid var(--color-border); }
   .care-num { font-size: 0.875rem; letter-spacing: 0.2em; padding-top: 0.6rem; color: var(--color-muted-foreground); }
-  .care-h { font-size: var(--step-3); margin: 0 0 0.85rem; line-height: 1.15; }
+  .care-h { font-size: var(--step-2); margin: 0 0 0.85rem; line-height: 1.15; }
   .care-p { max-width: 44ch; }
   .care-thumb { display: none; }
   @media (min-width: 901px) {

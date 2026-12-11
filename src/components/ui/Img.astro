@@ -1,0 +1,33 @@
+---
+// A site photo from public/img (sized by scripts/make-images.mjs), with srcset.
+import images from "../../data/images.json";
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
+  [key: string]: unknown;
+}
+const { name, alt, sizes = "100vw", class: cls, loading = "lazy", fetchpriority, ...rest } = Astro.props;
+const m = (images as Record<string, { w: number; h: number; widths: number[] }>)[name];
+if (!m) throw new Error(`Unknown image: ${name}`);
+const url = (w: number) => `/img/${name}-${w}.webp`;
+const fallback = m.widths.filter((w) => w <= 1600).pop() ?? m.widths[0];
+---
+
+<img
+  src={url(fallback)}
+  srcset={m.widths.map((w) => `${url(w)} ${w}w`).join(", ")}
+  sizes={sizes}
+  width={m.w}
+  height={m.h}
+  alt={alt}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+  class={cls}
+  {...rest}
+/>

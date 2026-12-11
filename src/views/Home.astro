@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import Img from "../components/ui/Img.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Hero from "../components/home/Hero.astro";
 import PackageCards from "../components/sections/PackageCards.astro";
@@ -13,23 +13,16 @@ import Bird from "../components/brand/Bird.astro";
 import Icon from "../components/ui/Icon.astro";
 import type { Lang } from "../i18n/ui";
 import { t, href } from "../i18n/utils";
-import pergola from "../assets/img/pergola-terrace.jpg";
-import fruitPlate from "../assets/img/fruit-plate.jpg";
-import soup from "../assets/img/soup.jpg";
-import breakfast from "../assets/img/breakfast.jpg";
-import flowers from "../assets/img/flowers-wall.jpg";
-import plants from "../assets/img/garden-plants.jpg";
-import walk from "../assets/img/garden-walk.jpg";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
 const pebbles = [
-  { src: fruitPlate, cls: "p1", f: 26 },
-  { src: soup, cls: "p2", f: 14 },
-  { src: flowers, cls: "p3", f: 34 },
-  { src: breakfast, cls: "p4", f: 18 },
-  { src: plants, cls: "p5", f: 28 },
+  { src: "fruit-plate", cls: "p1", f: 26 },
+  { src: "soup", cls: "p2", f: 14 },
+  { src: "flowers-wall", cls: "p3", f: 34 },
+  { src: "breakfast", cls: "p4", f: 18 },
+  { src: "garden-plants", cls: "p5", f: 28 },
 ];
 ---
 
@@ -62,7 +55,7 @@ const pebbles = [
       <p class="statement-text display" data-words>{d.statement.text}</p>
       <figure class="arch-wrap">
         <div class="arch" data-grow>
-          <Image src={pergola} alt={d.statement.caption} widths={[640, 1000, 1500, 2000]} sizes="(max-width: 900px) 100vw, 70vw" class="img-cover" data-parallax="10" />
+          <Img name={"pergola-terrace"} alt={d.statement.caption} sizes="(max-width: 900px) 100vw, 70vw" class="img-cover" data-parallax="10" />
         </div>
       </figure>
     </div>
@@ -72,7 +65,7 @@ const pebbles = [
   <section class="section welcome">
     <div class="wrap welcome-grid">
       <div class="welcome-media" data-clip>
-        <Image src={walk} alt={d.welcome.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 40vw" class="img-cover" />
+        <Img name={"garden-walk"} alt={d.welcome.alt} sizes="(max-width: 900px) 100vw, 40vw" class="img-cover" />
       </div>
       <div class="welcome-text">
         <p class="kicker muted" data-reveal>{d.welcome.kicker}</p>
@@ -96,7 +89,7 @@ const pebbles = [
     {
       pebbles.map((p) => (
         <div class:list={["pebble", p.cls]} data-float={p.f} aria-hidden="true">
-          <Image src={p.src} alt="" widths={[300, 500]} sizes="20vw" class="img-cover" />
+          <Img name={p.src} alt="" sizes="20vw" class="img-cover" />
         </div>
       ))
     }
@@ -122,7 +115,7 @@ const pebbles = [
   :global(.link-arrow svg) { width: 20px; height: 20px; transition: transform .6s var(--ease-out-expo); }
   :global(.link-arrow:hover svg) { transform: translateX(6px); }
 
-  .statement-text { font-size: var(--step-4); line-height: 1.18; max-width: 22ch; margin: 0 auto; text-align: center; text-transform: none; letter-spacing: 0; }
+  .statement-text { font-family: var(--font-sans); font-weight: 300; font-size: var(--step-3); line-height: 1.4; max-width: 28ch; margin: 0 auto; text-align: center; text-transform: none; letter-spacing: 0; }
   .arch-wrap { margin: clamp(3rem, 7vw, 7rem) auto 0; max-width: 1100px; }
   .arch { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 999px 999px 0 0; }
   .arch :global(img) { height: 112%; margin-top: -6%; }
@@ -133,7 +126,7 @@ const pebbles = [
   .welcome-text { display: grid; gap: 1.4rem; max-width: 40rem; }
   .welcome-title { font-size: var(--step-5); margin: 0; }
   .clinics { margin-top: 1rem; padding-top: 1.75rem; border-top: 1px solid var(--color-border); display: grid; gap: 1rem; }
-  .clinics ul { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; font-family: var(--font-display); font-size: var(--step-2); }
+  .clinics ul { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; font-family: var(--font-sans); font-weight: 400; font-size: var(--step-1); }
   @media (max-width: 900px) { .welcome-grid { grid-template-columns: 1fr; } .welcome-media { aspect-ratio: 4 / 3; } }
 
   .feel { position: relative; min-height: clamp(640px, 110svh, 1100px); display: grid; place-items: center; overflow: hidden; padding: var(--section) var(--gutter); text-align: center; }
@@ -146,8 +139,9 @@ const pebbles = [
   .p3 { width: clamp(110px, 13vw, 220px); aspect-ratio: 3 / 4; border-radius: 999px; right: 3%; bottom: 14%; }
   .p4 { width: clamp(90px, 10vw, 170px); aspect-ratio: 1; left: 12%; bottom: 6%; }
   .p5 { width: clamp(70px, 6vw, 110px); aspect-ratio: 1; left: 58%; bottom: 3%; }
+  .pebble { will-change: transform, opacity; }
   @media (max-width: 700px) {
-    .p2, .p5 { display: none; }
-    .p1 { left: -6%; top: 6%; } .p3 { right: -8%; bottom: 6%; } .p4 { left: 4%; bottom: 4%; }
+    .p1 { left: -4%; top: 8%; } .p2 { right: 2%; top: 14%; } .p3 { right: -6%; bottom: 10%; }
+    .p4 { left: 2%; bottom: 6%; } .p5 { left: 46%; bottom: 2%; }
   }
 </style>
