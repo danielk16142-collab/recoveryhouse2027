@@ -29,6 +29,10 @@ const shots = houseShots.slice(0, count);
     }
     <span class="g-end" aria-hidden="true"></span>
   </div>
+  <div class="g-nav" data-g-nav>
+    <button type="button" class="g-btn g-prev" data-g-prev aria-label="Previous photo"><Icon name="arrow" /></button>
+    <button type="button" class="g-btn" data-g-next aria-label="Next photo"><Icon name="arrow" /></button>
+  </div>
 </section>
 
 <dialog class="lightbox" data-lightbox aria-label={d.house.kicker}>
@@ -53,11 +57,19 @@ const shots = houseShots.slice(0, count);
   .g-1 { aspect-ratio: 3 / 2; height: min(48svh, 480px); align-self: flex-end; }
   .g-2 { aspect-ratio: 3 / 4; height: min(54svh, 540px); align-self: flex-start; }
   .g-end { width: 1px; flex: none; }
+  .g-nav { display: none; }
   @media (max-width: 900px) {
-    .gallery { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
-    .g-track { align-items: stretch; }
-    .g-intro { scroll-snap-align: start; }
-    .g-item, .g-1, .g-2 { height: 62svh; max-height: 520px; align-self: center; scroll-snap-align: center; }
+    .g-track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; }
+    .g-track::-webkit-scrollbar { display: none; }
+    .g-intro { scroll-snap-align: start; width: min(440px, calc(100vw - 2 * var(--gutter) - 2.5rem)); padding-right: 0; }
+    .g-item, .g-1, .g-2 { height: 56svh; max-height: 480px; max-width: 78vw; align-self: center; scroll-snap-align: start; }
+    .g-end { width: calc(var(--gutter) - 1rem); }
+    .g-nav { display: flex; gap: 0.75rem; padding: 1.75rem var(--gutter) 0; }
+    .g-btn { width: 3.25rem; height: 3.25rem; border-radius: 50%; border: 1px solid var(--color-indigo); color: var(--color-indigo); background: #fff; display: grid; place-items: center; transition: background 0.3s, color 0.3s, opacity 0.3s; }
+    .g-btn:active { background: var(--color-indigo); color: #fff; }
+    .g-btn:disabled { opacity: 0.3; }
+    .g-btn :global(svg) { width: 1.2rem; height: 1.2rem; }
+    .g-prev :global(svg) { transform: rotate(180deg); }
   }
 
 </style>

@@ -346,6 +346,30 @@ function initMotion() {
       .to(el, { y: -f * 14, scale: 1.3, opacity: 0, duration: 0.35 });
   });
 
+  /* Phone gallery: arrow buttons step through the swipe row */
+  $("[data-g-nav]").forEach((nav) => {
+    const track = nav.parentElement?.querySelector<HTMLElement>("[data-hscroll-track]");
+    if (!track) return;
+    const prev = nav.querySelector<HTMLButtonElement>("[data-g-prev]")!;
+    const next = nav.querySelector<HTMLButtonElement>("[data-g-next]")!;
+    const items = () => [...track.children].filter((c) => !c.classList.contains("g-end")) as HTMLElement[];
+    const pad = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+    const step = (dir: 1 | -1) => {
+      const x = track.scrollLeft + pad();
+      const list = items().map((el) => el.offsetLeft);
+      const target = dir > 0 ? list.find((l) => l > x + 4) : [...list].reverse().find((l) => l < x - 4);
+      track.scrollTo({ left: (target ?? (dir > 0 ? track.scrollWidth : 0)) - pad(), behavior: "smooth" });
+    };
+    const update = () => {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    track.addEventListener("scroll", update, { passive: true });
+    update();
+  });
+
   /* Footer marquee */
   $("[data-marquee]").forEach((track) => {
     const tween = gsap.to(track, { xPercent: -50, duration: 38, ease: "none", repeat: -1 });
