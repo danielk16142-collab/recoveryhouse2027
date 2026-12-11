@@ -1,0 +1,71 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import PackageCards from "../components/sections/PackageCards.astro";
+import Wellness from "../components/sections/Wellness.astro";
+import Faq from "../components/sections/Faq.astro";
+import FinalCta from "../components/sections/FinalCta.astro";
+import type { Lang } from "../i18n/ui";
+import { t, SITE_URL, href } from "../i18n/utils";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const p = d.packagesPage;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  name: p.kicker,
+  url: SITE_URL + href(lang, "/packages"),
+  itemListElement: d.packages.map((pk) => ({
+    "@type": "Offer",
+    name: `${pk.label} · ${pk.name}`,
+    description: pk.items.join(", "),
+    priceSpecification: { "@type": "UnitPriceSpecification", price: Number(pk.price.replace(/\./g, "")), priceCurrency: "COP", unitText: "DAY" },
+    seller: { "@id": `${SITE_URL}/#business` },
+  })),
+};
+---
+
+<SiteLayout lang={lang} path="/packages" schema={schema}>
+  <PageHero kicker={p.kicker} title={p.title} script={p.titleScript} sub={p.sub} />
+
+  <section class="pk-section">
+    <div class="wrap">
+      <PackageCards lang={lang} headingLevel="h2" />
+    </div>
+  </section>
+
+  <section class="section on-mist details">
+    <div class="wrap details-grid">
+      <div data-reveal>
+        <h2 class="display details-h">{d.amenities.title}</h2>
+        <ul class="amen-list">{d.amenities.items.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <div data-reveal>
+        <h2 class="display details-h">{d.transport.title}</h2>
+        <p>{d.transport.body}</p>
+      </div>
+      <div data-reveal>
+        <h2 class="display details-h">{p.howTitle}</h2>
+        <ol class="how">{p.how.map((s, i) => <li><span class="how-n">0{i + 1}</span>{s}</li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <Wellness lang={lang} />
+  <Faq lang={lang} />
+  <FinalCta lang={lang} packagesLink={false} />
+</SiteLayout>
+
+<style>
+  .pk-section { padding-bottom: var(--section); }
+  .details-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); }
+  .details-h { font-size: var(--step-3); margin: 0 0 1.5rem; }
+  .amen-list { display: grid; gap: 0; }
+  .amen-list li { padding-block: 0.7rem; border-bottom: 1px solid var(--color-lilac); }
+  .how { display: grid; gap: 1.1rem; }
+  .how li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; }
+  .how-n { font-size: 0.875rem; letter-spacing: 0.18em; padding-top: 0.2rem; color: var(--color-muted-foreground); }
+  @media (max-width: 960px) { .details-grid { grid-template-columns: 1fr; } }
+</style>

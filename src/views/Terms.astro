@@ -1,0 +1,47 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import type { Lang } from "../i18n/ui";
+import { pages } from "../i18n/pages";
+import { terms } from "../data/terms";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tm = terms[lang];
+---
+
+<SiteLayout lang={lang} path="/terms">
+  <PageHero kicker={pages[lang].terms.kicker} title={tm.title} sub={tm.intro} />
+  <section class="terms">
+    <div class="wrap t-wrap">
+      {
+        tm.sections.map((s) => (
+          <section class="t-sec">
+            <h2 class="t-h">{s.h}</h2>
+            <ul class="t-list">
+              {s.items.map((it) => (
+                <li>
+                  <strong>{it.t}:</strong> {it.b}
+                  {it.sub && <ul class="t-sub">{it.sub.map((x) => <li>{x}</li>)}</ul>}
+                </li>
+              ))}
+            </ul>
+            {s.after && <p class="t-after">{s.after}</p>}
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .terms { padding-bottom: var(--section); }
+  .t-wrap { max-width: 860px; }
+  .t-sec { padding-block: 2.25rem; border-top: 1px solid var(--color-border); }
+  .t-h { font-size: var(--step-3); margin: 0 0 1.25rem; line-height: 1.2; }
+  .t-list { display: grid; gap: 1rem; list-style: none; }
+  .t-list strong { font-weight: 500; }
+  .t-sub { margin-top: 0.75rem; display: grid; gap: 0.6rem; padding-left: 1.25rem; list-style: disc; }
+  .t-sub li::marker { color: var(--color-teal); }
+  .t-after { margin-top: 1.25rem; }
+</style>

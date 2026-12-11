@@ -62,8 +62,9 @@ try {
 const head = seoTagsServiceConfig ? {} : { title: category.title || category.label, description: category.description || undefined };
 ---
 
-<SiteLayout {...head}>
+<SiteLayout {...head} translated={false}>
   <SEO.Tags seoTagsServiceConfig={seoTagsServiceConfig} slot="seo-tags" />
+  <div class="blog-page wrap">
 
   <header class="mb-10">
     {
@@ -74,7 +75,7 @@ const head = seoTagsServiceConfig ? {} : { title: category.title || category.lab
       )
     }
     <p class="eyebrow">Category</p>
-    <h1 class="mt-2 text-2xl font-semibold tracking-tight">{category.label}</h1>
+    <h1 class="display blog-title">{category.label}</h1>
     {category.description && <p class="mt-3 max-w-2xl text-muted-foreground">{category.description}</p>}
   </header>
 
@@ -87,4 +88,5 @@ const head = seoTagsServiceConfig ? {} : { title: category.title || category.lab
     categoryHref={categoryPath}
     emptyMessage="No posts in this category yet."
   />
+  </div>
 </SiteLayout>

@@ -20,8 +20,10 @@ try {
 }
 ---
 
-<SiteLayout>
-  <h1 class="mb-8 text-2xl font-semibold tracking-tight">Blog</h1>
+<SiteLayout translated={false}>
+  <div class="blog-page wrap">
+  <p class="kicker muted">Recovery House Medellín</p>
+  <h1 class="display blog-title">Blog</h1>
   <BlogFeedView
     client:load
     initialPage={page}
@@ -29,4 +31,5 @@ try {
     initialTags={tags}
     categoryHref={categoryPath}
   />
+  </div>
 </SiteLayout>

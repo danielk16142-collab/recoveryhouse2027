@@ -1,0 +1,79 @@
+---
+// The two packages side by side: price per day, what's included, a prefilled WhatsApp button.
+import Icon from "../ui/Icon.astro";
+import type { Lang } from "../../i18n/ui";
+import { t, wa } from "../../i18n/utils";
+
+interface Props { lang: Lang; headingLevel?: "h2" | "h3" }
+const { lang, headingLevel = "h3" } = Astro.props;
+const d = t(lang);
+const H = headingLevel;
+---
+
+<div class="pk-grid">
+  {
+    d.packages.map((p, i) => {
+      const featured = "featured" in p && p.featured;
+      return (
+        <article class:list={["pk", { "on-indigo pk-featured": featured }]} data-reveal id={`package-${p.id}`}>
+          <div class="pk-head">
+            <p class="kicker pk-label">{p.label}</p>
+            {featured && <p class="pk-badge">{p.featured}</p>}
+          </div>
+          <H class="display pk-name">{p.name.split(/(\d+)/).map((part) => (/^\d+$/.test(part) ? <span class="num">{part}</span> : part))}</H>
+          <p class="pk-price">
+            <span class="pk-amount">{p.price}</span>
+            <span class="pk-unit">{d.common.cop}<br />{d.common.perDay}</span>
+          </p>
+          <hr class="hairline" />
+          <p class="kicker pk-inc">{d.common.includes}</p>
+          <ul class="pk-list">
+            {p.items.map((it, j) => (
+              <li class:list={{ "pk-extra": i === 1 && j >= 4 }}>
+                <Icon name="check" class="pk-check" />
+                <span>{it}</span>
+              </li>
+            ))}
+          </ul>
+          {p.note && <p class="pk-note muted">{p.note}</p>}
+          <a href={wa(p.wa)} class:list={["btn pk-btn", featured ? "btn-primary" : "btn-ghost"]} target="_blank" rel="noopener">
+            <Icon name="whatsapp" />
+            {d.common.reserveWhatsapp}
+          </a>
+        </article>
+      );
+    })
+  }
+</div>
+
+<style>
+  .pk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); align-items: stretch; }
+  .pk {
+    position: relative; display: flex; flex-direction: column; gap: 1.25rem;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); border-radius: var(--radius-lg);
+    background: #fff; border: 1px solid var(--color-border);
+  }
+  .pk-featured { border-color: var(--color-indigo); background: var(--color-indigo); color: #fff; }
+  .pk-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .pk-label { color: var(--color-muted-foreground); }
+  .pk-featured .pk-label { color: var(--color-mist-2); }
+  .pk-badge {
+    font-size: 0.8125rem; letter-spacing: 0.08em; padding: 0.35rem 0.9rem; border-radius: 999px;
+    border: 1px solid var(--color-teal); color: #fff;
+  }
+  .pk-name { font-size: var(--step-4); margin: 0; }
+  .num { font-family: var(--font-sans); font-weight: 300; font-size: 0.86em; letter-spacing: -0.01em; }
+  .pk-price { display: flex; align-items: flex-end; gap: 0.9rem; margin: 0; }
+  .pk-amount { font-family: var(--font-sans); font-weight: 300; font-size: var(--step-5); line-height: 0.9; letter-spacing: -0.02em; }
+  .pk-unit { font-size: 0.875rem; line-height: 1.35; letter-spacing: 0.1em; text-transform: uppercase; padding-bottom: 0.3em; }
+  .pk-inc { margin-top: 0.25rem; }
+  .pk-list { display: grid; gap: 0.7rem; }
+  .pk-list li { display: flex; gap: 0.8rem; align-items: flex-start; }
+  :global(.pk-check) { width: 20px; height: 20px; flex: none; margin-top: 0.25em; color: var(--color-teal); }
+  .pk-extra span { font-weight: 400; }
+  .pk-note { font-size: 1rem; line-height: 1.6; }
+  .pk-btn { margin-top: auto; align-self: flex-start; }
+  @media (max-width: 860px) {
+    .pk-grid { grid-template-columns: 1fr; }
+  }
+</style>

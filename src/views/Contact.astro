@@ -1,0 +1,69 @@
+---
+import { Image } from "astro:assets";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import Icon from "../components/ui/Icon.astro";
+import type { Lang } from "../i18n/ui";
+import { t, wa, waGreeting, WHATSAPP_DISPLAY, EMAIL, SOCIAL } from "../i18n/utils";
+import { pages } from "../i18n/pages";
+import guest from "../assets/img/terrace-guest.jpg";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const p = pages[lang].contact;
+---
+
+<SiteLayout lang={lang} path="/contact">
+  <PageHero kicker={p.kicker} title={p.title} script={p.script} sub={p.sub}>
+    <a href={wa(waGreeting[lang])} class="btn btn-primary contact-cta" target="_blank" rel="noopener" data-hero-rise data-magnetic>
+      <Icon name="whatsapp" />{d.common.reserveWhatsapp}
+    </a>
+  </PageHero>
+
+  <section class="contact-body">
+    <div class="wrap c-grid">
+      <div class="c-img" data-clip>
+        <Image src={guest} alt={d.hero.slides[0]} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 45vw" class="img-cover" />
+      </div>
+      <dl class="c-list">
+        <div data-reveal>
+          <dt class="kicker muted">{p.wa}</dt>
+          <dd><a href={wa(waGreeting[lang])} target="_blank" rel="noopener" class="c-big">{WHATSAPP_DISPLAY}</a></dd>
+        </div>
+        <div data-reveal>
+          <dt class="kicker muted">{p.email}</dt>
+          <dd><a href={`mailto:${EMAIL}`} class="c-mail">{EMAIL}</a></dd>
+        </div>
+        <div data-reveal>
+          <dt class="kicker muted">{p.area}</dt>
+          <dd><span class="c-big">{d.common.area}</span><p class="muted c-note">{p.areaNote}</p></dd>
+        </div>
+        <div data-reveal>
+          <dt class="kicker muted">{p.follow}</dt>
+          <dd class="c-social">
+            <a href={SOCIAL.instagram} target="_blank" rel="noopener"><Icon name="instagram" />Instagram</a>
+            <a href={SOCIAL.facebook} target="_blank" rel="noopener"><Icon name="facebook" />Facebook</a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  :global(.contact-cta) { margin-top: 1rem; }
+  .contact-body { padding-bottom: var(--section); }
+  .c-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 8rem); align-items: center; }
+  .c-img { aspect-ratio: 4 / 5; border-radius: 999px 999px var(--radius-lg) var(--radius-lg); overflow: hidden; }
+  .c-list { display: grid; gap: 0; }
+  .c-list > div { padding-block: 1.75rem; border-bottom: 1px solid var(--color-border); display: grid; gap: 0.6rem; }
+  .c-big { font-family: var(--font-display); font-size: var(--step-3); text-decoration: none; line-height: 1.2; }
+  .c-mail { font-size: var(--step-1); text-decoration: none; overflow-wrap: anywhere; }
+  .c-big:hover, .c-mail:hover { text-decoration: underline; text-decoration-color: var(--color-teal); text-underline-offset: 6px; }
+  .c-note { margin-top: 0.5rem; max-width: 40ch; }
+  .c-social { display: flex; gap: 1.75rem; flex-wrap: wrap; }
+  .c-social a { display: inline-flex; gap: 0.6rem; align-items: center; min-height: 44px; text-decoration: none; }
+  .c-social :global(svg) { width: 22px; height: 22px; }
+  @media (max-width: 900px) { .c-grid { grid-template-columns: 1fr; } .c-img { aspect-ratio: 4 / 3; } }
+</style>

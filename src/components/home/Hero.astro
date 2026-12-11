@@ -1,0 +1,134 @@
+---
+// Intro hero (Casa Momo-inspired): the hummingbird draws itself, "RECOVER IN | peace" frames a
+// photo card that, on scroll, opens to the full screen as a slow crossfading slideshow.
+import { Image } from "astro:assets";
+import Bird from "../brand/Bird.astro";
+import Icon from "../ui/Icon.astro";
+import type { Lang } from "../../i18n/ui";
+import { t, href, wa, waGreeting } from "../../i18n/utils";
+import terraceGuest from "../../assets/img/terrace-guest.jpg";
+import gardenLawn from "../../assets/img/garden-lawn.jpg";
+import loungeGarden from "../../assets/img/lounge-garden.jpg";
+import pergolaHouse from "../../assets/img/pergola-house.jpg";
+import terraceDining from "../../assets/img/terrace-dining.jpg";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const slides = [terraceGuest, gardenLawn, loungeGarden, pergolaHouse, terraceDining];
+---
+
+<section class="hero" data-hero data-lang={lang}>
+  <div class="hero-media" data-hero-media>
+    <div class="slides" data-slides>
+      {
+        slides.map((src, i) => (
+          <div class="slide" data-slide class:list={[{ "is-on": i === 0 }]}>
+            <Image
+              src={src}
+              alt={d.hero.slides[i]}
+              widths={[640, 960, 1440, 2000, 2400]}
+              sizes="100vw"
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchpriority={i === 0 ? "high" : "auto"}
+              class="img-cover"
+            />
+          </div>
+        ))
+      }
+    </div>
+    <div class="hero-over on-photo" data-hero-over aria-hidden="true">
+      <span class="script hero-over-script">{d.common.tagline}</span>
+    </div>
+  </div>
+
+  <div class="hero-stage wrap">
+    <div class="hero-top" data-hero-fade>
+      <Bird class="hero-bird" />
+      <p class="kicker" data-hero-rise>{d.hero.kicker}</p>
+    </div>
+
+    <h1 class="display hero-title">
+      <span class="hero-left" data-hero-left><span data-hero-rise class="block">{d.hero.titleA}</span></span>
+      <span class="hero-slot" aria-hidden="true"></span>
+      <span class="hero-right" data-hero-right><span data-hero-rise class="block"><span class="script">{d.hero.titleScript}</span></span></span>
+    </h1>
+
+    <div class="hero-bottom" data-hero-fade>
+      <p class="hero-sub" data-hero-rise>{d.hero.sub}</p>
+      <div class="hero-ctas" data-hero-rise>
+        <a href={href(lang, "/packages")} class="btn btn-primary" data-magnetic>{d.common.seePackages}</a>
+        <a href={wa(waGreeting[lang])} class="btn btn-ghost" target="_blank" rel="noopener"><Icon name="whatsapp" />{d.common.whatsapp}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: 100svh; overflow: hidden; background: #fff; }
+  .hero-stage {
+    position: relative; z-index: 2; min-height: 100svh;
+    display: grid; grid-template-rows: auto 1fr auto; padding-top: calc(var(--header-h) + 1.5rem); padding-bottom: 2.5rem;
+    pointer-events: none;
+  }
+  .hero-stage a { pointer-events: auto; }
+  .hero-top { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; text-align: center; }
+  :global(.hero-bird) { width: 54px; height: auto; overflow: visible; }
+  :global(.hero-bird) :global(path) {
+    fill: var(--color-teal); stroke: var(--color-teal); stroke-width: 0.6; stroke-dasharray: 1; stroke-dashoffset: 0;
+  }
+
+  /* Card geometry: the media is full-bleed and clipped to the card slot */
+  .hero { --card-w: 25vw; --card-h: clamp(260px, 100svh - 390px, 58svh); }
+  .hero-media {
+    position: absolute; inset: 0; z-index: 1;
+    clip-path: inset(calc((100svh - var(--card-h)) / 2 + 1.5rem) calc((100vw - var(--card-w)) / 2) calc((100svh - var(--card-h)) / 2 - 1.5rem) calc((100vw - var(--card-w)) / 2) round 28px);
+  }
+  .slides, .slide { position: absolute; inset: 0; }
+  .slide { opacity: 0; transition: opacity 2.2s var(--ease-soft); }
+  .slide.is-on { opacity: 1; }
+  .slide :global(img) { transform: scale(1.1); transition: transform 9s linear; }
+  .slide.is-on :global(img) { transform: scale(1); }
+
+  .hero-title {
+    display: grid; grid-template-columns: 1fr var(--card-w) 1fr; align-items: center; gap: 2.5vw;
+    font-size: calc(min(6.2vw, 12svh) * var(--fit, 1)); line-height: 0.98; margin: 0;
+    position: absolute; inset-inline: var(--gutter); top: calc(50% + 1.5rem); transform: translateY(-50%);
+  }
+  .hero[data-lang="fr"] { --fit: 0.82; }
+  .hero[data-lang="es"] { --fit: 0.8; }
+  .hero-left { text-align: right; }
+  .hero-right { text-align: left; }
+  .hero-right .script { font-size: 1.7em; line-height: 0.9; transform: translateY(0.06em); padding-right: 0.2em; }
+  .hero-slot { height: var(--card-h); }
+
+  .hero-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+  .hero-sub { max-width: 36ch; font-size: var(--step-0); line-height: 1.6; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end; }
+
+  .hero-over {
+    position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 12svh; color: #fff;
+    background: linear-gradient(to top, rgb(30 36 74 / .55), rgb(30 36 74 / 0) 55%); opacity: 0;
+  }
+  .hero-over-script { font-size: clamp(3rem, 2rem + 4vw, 7rem); color: #fff; line-height: 1.1; }
+
+  /* Tablet and phone: stacked, the card sits in the flow */
+  @media (max-width: 900px) {
+    .hero { --card-w: 100%; min-height: auto; }
+    .hero-stage { min-height: auto; display: flex; flex-direction: column; gap: 1.75rem; padding-bottom: 3rem; }
+    .hero-top { align-items: flex-start; text-align: left; }
+    .hero-title { position: static; transform: none; display: block; font-size: calc(min(14vw, 5.5rem) * var(--fit, 1)); }
+    .hero[data-lang="fr"], .hero[data-lang="es"] { --fit: 0.9; }
+    .hero-left, .hero-right { display: block; text-align: left; }
+    .hero-right { padding-left: 0.12em; }
+    .hero-slot { display: none; }
+    .hero-media {
+      position: relative; inset: auto; order: 0; aspect-ratio: 4 / 5; max-height: 70svh; width: calc(100% - 2 * var(--gutter));
+      margin-inline: auto; clip-path: inset(0 round 28px);
+    }
+    .hero { display: flex; flex-direction: column-reverse; padding-bottom: 1rem; }
+    .hero-bottom { flex-direction: column; align-items: flex-start; }
+    .hero-ctas { justify-content: flex-start; }
+    .hero-over { display: none; }
+  }
+</style>

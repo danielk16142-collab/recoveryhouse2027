@@ -1,0 +1,18 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Faq from "../components/sections/Faq.astro";
+import FinalCta from "../components/sections/FinalCta.astro";
+import type { Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<SiteLayout lang={lang} path="/faq">
+  <div class="faq-top"><Faq lang={lang} h1 /></div>
+  <FinalCta lang={lang} />
+</SiteLayout>
+
+<style>
+  .faq-top :global(.faq) { padding-top: calc(var(--header-h) + var(--section) * 0.6); }
+</style>

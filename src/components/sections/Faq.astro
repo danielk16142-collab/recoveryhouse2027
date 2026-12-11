@@ -1,0 +1,59 @@
+---
+import Icon from "../ui/Icon.astro";
+import type { Lang } from "../../i18n/ui";
+import { t } from "../../i18n/utils";
+
+interface Props { lang: Lang; h1?: boolean }
+const { lang, h1 = false } = Astro.props;
+const d = t(lang);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: d.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+const H = h1 ? "h1" : "h2";
+---
+
+<section class="section faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-head">
+      <p class="kicker muted" data-reveal>{d.faq.kicker}</p>
+      <H class="display faq-title" data-reveal>{d.faq.title} <span class="script">{d.faq.titleScript}</span></H>
+    </div>
+    <div class="faq-list">
+      {
+        d.faq.items.map((f) => (
+          <details data-acc class="faq-item" data-reveal>
+            <summary>
+              <span>{f.q}</span>
+              <Icon name="plus" class="faq-icon" />
+            </summary>
+            <div data-acc-body class="faq-body"><p>{f.a}</p></div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>
+
+<style>
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 7rem); }
+  .faq-title { font-size: var(--step-4); margin-top: 1rem; }
+  .faq-head { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .faq-item { border-top: 1px solid var(--color-border); }
+  .faq-item:last-child { border-bottom: 1px solid var(--color-border); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+    padding-block: 1.6rem; font-family: var(--font-display); font-size: var(--step-2); line-height: 1.25;
+  }
+  summary::-webkit-details-marker { display: none; }
+  :global(.faq-icon) { width: 26px; height: 26px; flex: none; transition: transform .6s var(--ease-out-expo); }
+  details[open] :global(.faq-icon) { transform: rotate(45deg); }
+  .faq-body { overflow: hidden; }
+  .faq-body p { padding-bottom: 1.75rem; max-width: 60ch; }
+  @media (max-width: 900px) {
+    .faq-grid { grid-template-columns: 1fr; }
+    .faq-head { position: static; }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Care from "../components/sections/Care.astro";
+import Journey from "../components/sections/Journey.astro";
+import PhotoGrid from "../components/sections/PhotoGrid.astro";
+import FinalCta from "../components/sections/FinalCta.astro";
+import type { Lang } from "../i18n/ui";
+import { pages } from "../i18n/pages";
+import { foodShots } from "../data/gallery";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = pages[lang].house;
+---
+
+<SiteLayout lang={lang} path="/care">
+  <div class="care-top"><Care lang={lang} h1 /></div>
+  <Journey lang={lang} />
+  <section class="section">
+    <div class="wrap">
+      <div class="food-head">
+        <p class="kicker muted" data-reveal>{p.food}</p>
+        <h2 class="display food-title" data-split>{p.foodTitle}</h2>
+        <p class="lede" data-reveal>{p.foodBody}</p>
+      </div>
+      <PhotoGrid lang={lang} shots={foodShots} />
+    </div>
+  </section>
+  <FinalCta lang={lang} />
+</SiteLayout>
+
+<style>
+  .care-top { padding-top: calc(var(--header-h) - 2rem); }
+  .food-head { display: grid; gap: 1.25rem; max-width: 760px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .food-title { font-size: var(--step-4); margin: 0; }
+</style>

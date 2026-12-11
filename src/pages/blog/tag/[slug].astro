@@ -26,10 +26,11 @@ try {
 }
 ---
 
-<SiteLayout title={tag.label}>
+<SiteLayout title={tag.label} translated={false}>
+  <div class="blog-page wrap">
   <header class="mb-10">
     <p class="eyebrow">Tag</p>
-    <h1 class="mt-2 text-2xl font-semibold tracking-tight">{tag.label}</h1>
+    <h1 class="display blog-title">{tag.label}</h1>
   </header>
 
   <BlogFeedView
@@ -41,4 +42,5 @@ try {
     categoryHref={categoryPath}
     emptyMessage="No posts with this tag yet."
   />
+  </div>
 </SiteLayout>

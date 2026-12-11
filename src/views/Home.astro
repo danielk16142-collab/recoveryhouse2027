@@ -1,0 +1,153 @@
+---
+import { Image } from "astro:assets";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Hero from "../components/home/Hero.astro";
+import PackageCards from "../components/sections/PackageCards.astro";
+import Care from "../components/sections/Care.astro";
+import Journey from "../components/sections/Journey.astro";
+import Gallery from "../components/sections/Gallery.astro";
+import Wellness from "../components/sections/Wellness.astro";
+import Faq from "../components/sections/Faq.astro";
+import FinalCta from "../components/sections/FinalCta.astro";
+import Bird from "../components/brand/Bird.astro";
+import Icon from "../components/ui/Icon.astro";
+import type { Lang } from "../i18n/ui";
+import { t, href } from "../i18n/utils";
+import pergola from "../assets/img/pergola-terrace.jpg";
+import fruitPlate from "../assets/img/fruit-plate.jpg";
+import soup from "../assets/img/soup.jpg";
+import breakfast from "../assets/img/breakfast.jpg";
+import flowers from "../assets/img/flowers-wall.jpg";
+import plants from "../assets/img/garden-plants.jpg";
+import walk from "../assets/img/garden-walk.jpg";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const pebbles = [
+  { src: fruitPlate, cls: "p1", f: 26 },
+  { src: soup, cls: "p2", f: 14 },
+  { src: flowers, cls: "p3", f: 34 },
+  { src: breakfast, cls: "p4", f: 18 },
+  { src: plants, cls: "p5", f: 28 },
+];
+---
+
+<SiteLayout lang={lang} path="/">
+  <Hero lang={lang} />
+
+  <!-- Packages, right after the hero: what people come for -->
+  <section class="section strip on-mist" id="packages">
+    <div class="wrap">
+      <div class="strip-head">
+        <div>
+          <p class="kicker muted" data-reveal>{d.strip.kicker}</p>
+          <h2 class="display strip-title" data-split>{d.strip.title} <span class="script">{d.strip.titleScript}</span> {d.strip.titleB}</h2>
+        </div>
+        <p class="strip-note muted" data-reveal>{d.strip.note}</p>
+      </div>
+      <PackageCards lang={lang} />
+      <div class="strip-foot" data-reveal>
+        <ul class="amen" aria-label={d.amenities.title}>
+          {d.amenities.items.map((a) => <li>{a}</li>)}
+        </ul>
+        <a href={href(lang, "/packages")} class="link-arrow">{d.strip.all}<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statement + arch photo -->
+  <section class="section statement">
+    <div class="wrap">
+      <p class="statement-text display" data-words>{d.statement.text}</p>
+      <figure class="arch-wrap">
+        <div class="arch" data-grow>
+          <Image src={pergola} alt={d.statement.caption} widths={[640, 1000, 1500, 2000]} sizes="(max-width: 900px) 100vw, 70vw" class="img-cover" data-parallax="10" />
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Welcome + clinics nearby -->
+  <section class="section welcome">
+    <div class="wrap welcome-grid">
+      <div class="welcome-media" data-clip>
+        <Image src={walk} alt={d.welcome.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 40vw" class="img-cover" />
+      </div>
+      <div class="welcome-text">
+        <p class="kicker muted" data-reveal>{d.welcome.kicker}</p>
+        <h2 class="display welcome-title" data-split>{d.welcome.title} <span class="script">{d.welcome.titleScript}</span> {d.welcome.titleB}</h2>
+        {d.welcome.body.map((p) => <p data-reveal>{p}</p>)}
+        <div class="clinics" data-reveal>
+          <p class="kicker muted">{d.welcome.clinicsTitle}</p>
+          <ul>{d.welcome.clinics.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Care lang={lang} />
+  <Journey lang={lang} />
+  <Gallery lang={lang} />
+  <Wellness lang={lang} />
+
+  <!-- Feel at home: floating photo pebbles -->
+  <section class="feel" aria-label={`${d.feel.lineA} ${d.feel.lineScript} ${d.feel.lineB}`}>
+    {
+      pebbles.map((p) => (
+        <div class:list={["pebble", p.cls]} data-float={p.f} aria-hidden="true">
+          <Image src={p.src} alt="" widths={[300, 500]} sizes="20vw" class="img-cover" />
+        </div>
+      ))
+    }
+    <Bird class="feel-bird" />
+    <p class="display feel-text" data-split>
+      {d.feel.lineA}<br /><span class="script">{d.feel.lineScript}</span> {d.feel.lineB}
+    </p>
+  </section>
+
+  <Faq lang={lang} />
+  <FinalCta lang={lang} />
+</SiteLayout>
+
+<style>
+  .strip-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); flex-wrap: wrap; }
+  .strip-title { font-size: var(--step-5); margin-top: 1rem; max-width: 16ch; }
+  .strip-note { max-width: 34ch; }
+  .strip-foot { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; flex-wrap: wrap; margin-top: 2.5rem; }
+  .amen { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+  .amen li { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .amen li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-teal); }
+  :global(.link-arrow) { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.875rem; padding-block: 0.6rem; border-bottom: 1px solid currentColor; }
+  :global(.link-arrow svg) { width: 20px; height: 20px; transition: transform .6s var(--ease-out-expo); }
+  :global(.link-arrow:hover svg) { transform: translateX(6px); }
+
+  .statement-text { font-size: var(--step-4); line-height: 1.18; max-width: 22ch; margin: 0 auto; text-align: center; text-transform: none; letter-spacing: 0; }
+  .arch-wrap { margin: clamp(3rem, 7vw, 7rem) auto 0; max-width: 1100px; }
+  .arch { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 999px 999px 0 0; }
+  .arch :global(img) { height: 112%; margin-top: -6%; }
+
+  .welcome { padding-top: 0; }
+  .welcome-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 7vw, 8rem); align-items: center; }
+  .welcome-media { aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; }
+  .welcome-text { display: grid; gap: 1.4rem; max-width: 40rem; }
+  .welcome-title { font-size: var(--step-5); margin: 0; }
+  .clinics { margin-top: 1rem; padding-top: 1.75rem; border-top: 1px solid var(--color-border); display: grid; gap: 1rem; }
+  .clinics ul { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; font-family: var(--font-display); font-size: var(--step-2); }
+  @media (max-width: 900px) { .welcome-grid { grid-template-columns: 1fr; } .welcome-media { aspect-ratio: 4 / 3; } }
+
+  .feel { position: relative; min-height: clamp(640px, 110svh, 1100px); display: grid; place-items: center; overflow: hidden; padding: var(--section) var(--gutter); text-align: center; }
+  .feel-text { font-size: var(--step-5); line-height: 1.05; margin: 0; position: relative; z-index: 2; max-width: 12ch; }
+  :global(.feel-bird) { position: absolute; width: clamp(60px, 7vw, 110px); top: 14%; left: 50%; transform: translateX(-50%); }
+  :global(.feel-bird) :global(path) { fill: none; stroke: var(--color-teal); stroke-width: 0.8; }
+  .pebble { position: absolute; border-radius: 50%; overflow: hidden; z-index: 1; }
+  .p1 { width: clamp(110px, 14vw, 230px); aspect-ratio: 1; left: 4%; top: 10%; }
+  .p2 { width: clamp(80px, 8vw, 140px); aspect-ratio: 1; right: 16%; top: 6%; }
+  .p3 { width: clamp(110px, 13vw, 220px); aspect-ratio: 3 / 4; border-radius: 999px; right: 3%; bottom: 14%; }
+  .p4 { width: clamp(90px, 10vw, 170px); aspect-ratio: 1; left: 12%; bottom: 6%; }
+  .p5 { width: clamp(70px, 6vw, 110px); aspect-ratio: 1; left: 58%; bottom: 3%; }
+  @media (max-width: 700px) {
+    .p2, .p5 { display: none; }
+    .p1 { left: -6%; top: 6%; } .p3 { right: -8%; bottom: 6%; } .p4 { left: 4%; bottom: 4%; }
+  }
+</style>

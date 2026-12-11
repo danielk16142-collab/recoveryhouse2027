@@ -1,0 +1,34 @@
+---
+import Bird from "../brand/Bird.astro";
+import Icon from "../ui/Icon.astro";
+import type { Lang } from "../../i18n/ui";
+import { t, href, wa, waGreeting, WHATSAPP_DISPLAY } from "../../i18n/utils";
+
+interface Props { lang: Lang; packagesLink?: boolean }
+const { lang, packagesLink = true } = Astro.props;
+const d = t(lang);
+---
+
+<section class="final on-indigo">
+  <div class="wrap final-inner">
+    <Bird class="final-bird" />
+    <h2 class="display final-title" data-split>{d.final.title} <span class="script">{d.final.titleScript}</span> {d.final.titleB}</h2>
+    <p class="final-body" data-reveal>{d.final.body}</p>
+    <div class="final-ctas" data-reveal>
+      <a href={wa(waGreeting[lang])} class="btn btn-primary" target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" />{d.common.reserveWhatsapp}</a>
+      {packagesLink && <a href={href(lang, "/packages")} class="btn btn-ghost">{d.common.seePackages}</a>}
+    </div>
+    <p class="final-num" data-reveal>{WHATSAPP_DISPLAY}</p>
+  </div>
+</section>
+
+<style>
+  .final { padding-block: var(--section); text-align: center; border-bottom: 1px solid rgb(255 255 255 / .14); }
+  .final-inner { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; }
+  :global(.final-bird) { width: 64px; height: auto; }
+  :global(.final-bird) :global(path) { fill: var(--color-teal); }
+  .final-title { font-size: var(--step-5); max-width: 14ch; margin: 0; }
+  .final-body { max-width: 40ch; font-size: var(--step-1); line-height: 1.55; }
+  .final-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+  .final-num { letter-spacing: 0.2em; font-size: 0.875rem; color: var(--color-mist-2); }
+</style>

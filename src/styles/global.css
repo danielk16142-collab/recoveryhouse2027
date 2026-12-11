@@ -1,57 +1,200 @@
-@import url('https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap');
 @import 'tailwindcss';
 
-/* ─── THE design system ─────────────────────────────────────────────────────────────────
-   Theme the entire store by editing THIS @theme block (same token family as the official
-   Wix headless templates). Every shipped component styles itself from these via Tailwind
-   utilities (bg-primary, text-muted-foreground, text-destructive, rounded-lg, …) — change a token, everything
-   follows. A dark theme is just flipped values (dark background/foreground, adjusted
-   secondary/border). Don't restyle shipped component markup; restyle the tokens.
+/* ─── Recovery House Medellín design system ─────────────────────────────────────────────
+   Brand rule (client): only the logo's colours. Indigo #3E4987 (the logo's script) and teal
+   #00BCBF (the hummingbird), on white, plus light tints of those two. Nothing else.
 
-   Choosing values: argue polarity from the business — light is not "cheap" (wellness/food
-   usually read better light); never dark-by-default for "premium". Palette: one dominant +
-   accents from ADJACENT hues (~30° arc), 2-4 colors total. Every background/foreground pair
-   you set must hit WCAG 4.5:1 (3:1 for text ≥24px); body copy never below 16px/1.5. Derive
-   from THIS brand — a look repeated across projects is a failure, not a shortcut. The user's
-   explicit direction beats all of this except the contrast floor. */
+   Contrast (WCAG): indigo on white 8.4:1, indigo on mist 7.7:1, muted on white 5.6:1,
+   white on indigo 8.4:1, teal on indigo 3.6:1 (large text only), teal on white 2.35:1, so
+   teal is NEVER text on a light surface: it is the bird, hairlines and ornaments.
+
+   Type: Italiana (display) + Poppins (the logo's "MEDELLÍN") + a brush script echoing the
+   logo's Ruthligos (one accent word per headline). Sizes come from the fluid scale below
+   (premium-site-kit type_scale.py --base 16 18 --ratio 1.25 1.4 --display-min 60 --display-max 150). */
 @theme {
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(230 24% 14%);
-  --color-primary: hsl(230 24% 14%);
-  --color-primary-foreground: hsl(0 0% 100%);
-  --color-secondary: hsl(228 24% 96%);
-  --color-secondary-foreground: hsl(230 24% 14%);
-  --color-muted-foreground: hsl(228 8% 46%);
-  --color-border: hsl(220 14% 90%);
-  --color-destructive: hsl(0 72% 51%);
+  --color-background: #ffffff;
+  --color-foreground: #3e4987;
+  --color-primary: #3e4987;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #eef8f8;
+  --color-secondary-foreground: #3e4987;
+  --color-muted-foreground: #5d6599;
+  --color-border: #d9eeee;
+  --color-destructive: #3e4987;
 
-  --radius-lg: 12px;
-  --radius-md: 8px;
-  --radius-sm: 6px;
-  /* Buttons, chips, labels, steppers and the progress bar. Follows --radius-md unless the brand
-     wants otherwise: 9999px is the pill, 0 is square. Genuine circles (swatches, avatars, dots)
-     stay rounded-full and do not read this. */
-  --radius-control: var(--radius-md);
+  --color-indigo: #3e4987;
+  --color-teal: #00bcbf;
+  --color-mist: #eef8f8;
+  --color-mist-2: #d9f4f4;
+  --color-lilac: #b9c0e3;
 
-  --font-sans: 'Wix Madefor Text', system-ui, sans-serif;
+  --radius-lg: 28px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --radius-control: 9999px;
+
+  --font-sans: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Italiana', 'Times New Roman', serif;
+  --font-script: 'Ruthligos', 'Mrs Saint Delafield', cursive;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root {
+  --step--2: 0.75rem;
+  --step--1: 0.8rem;
+  --step-0: clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.142rem + 0.4815vw, 1.575rem);
+  --step-2: clamp(1.562rem, 1.348rem + 0.9519vw, 2.205rem);
+  --step-3: clamp(1.953rem, 1.575rem + 1.68vw, 3.087rem);
+  --step-4: clamp(2.441rem, 1.815rem + 2.786vw, 4.322rem);
+  --step-5: clamp(3.052rem, 2.052rem + 4.443vw, 6.051rem);
+  --step-6: clamp(3.75rem, 1.875rem + 8.333vw, 9.375rem);
+
+  --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 4rem);
+  --section: clamp(5rem, 3rem + 8vw, 11rem);
+  --header-h: 84px;
 }
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: var(--step-0);
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    overflow-x: clip;
   }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    hyphens: manual;
+  }
+  a { color: inherit; }
+  ::selection { background: var(--color-mist-2); color: var(--color-indigo); }
+  :focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 3px; }
+  .on-indigo :focus-visible { outline-color: #fff; }
+  img { max-width: 100%; height: auto; }
 }
 
-@layer utilities {
-  .eyebrow {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+@layer components {
+  .wrap { width: 100%; padding-inline: var(--gutter); margin-inline: auto; max-width: 1560px; }
+  .section { padding-block: var(--section); }
+
+  /* Small spaced capitals, like "M E D E L L Í N" in the logo */
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    font-weight: 400;
+    letter-spacing: 0.32em;
     text-transform: uppercase;
-    color: var(--color-muted-foreground);
+    line-height: 1.6;
   }
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.08;
+  }
+  /* One accent word per headline, in the logo's brush script */
+  .script {
+    font-family: var(--font-script);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 1.32em;
+    line-height: 0.75;
+    display: inline-block;
+    padding-inline: 0.06em 0.12em;
+    transform: translateY(0.08em);
+    color: var(--color-indigo);
+  }
+  .on-indigo .script { color: var(--color-teal); }
+  /* room for the script's long descenders */
+  h1:has(.script), h2:has(.script), h3:has(.script), p.display:has(.script) { padding-bottom: 0.28em; }
+  .lede { font-size: var(--step-1); line-height: 1.6; font-weight: 300; max-width: 38ch; }
+  .prose-rh { max-width: 62ch; }
+  .muted { color: var(--color-muted-foreground); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.7em;
+    min-height: 52px; padding: 0.9em 1.8em;
+    border-radius: var(--radius-control);
+    font-family: var(--font-sans); font-size: var(--step--1); font-weight: 400;
+    letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; line-height: 1.3;
+    text-align: center;
+    transition: background-color .5s var(--ease-soft), color .5s var(--ease-soft), border-color .5s var(--ease-soft), transform .5s var(--ease-out-expo);
+  }
+  .btn-primary { background: var(--color-indigo); color: #fff; border: 1px solid var(--color-indigo); }
+  .btn-primary:hover { background: #fff; color: var(--color-indigo); }
+  .btn-ghost { background: transparent; color: var(--color-indigo); border: 1px solid currentColor; }
+  .btn-ghost:hover { background: var(--color-indigo); color: #fff; border-color: var(--color-indigo); }
+  .on-indigo .btn-primary { background: #fff; color: var(--color-indigo); border-color: #fff; }
+  .on-indigo .btn-primary:hover { background: transparent; color: #fff; }
+  .on-indigo .btn-ghost { color: #fff; }
+  .on-indigo .btn-ghost:hover { background: #fff; color: var(--color-indigo); border-color: #fff; }
+  .btn svg { width: 1.35em; height: 1.35em; flex: none; }
+
+  .hairline { height: 1px; background: currentColor; opacity: .18; border: 0; }
+  .teal-line { height: 1px; background: var(--color-teal); border: 0; }
+
+  .on-indigo { background: var(--color-indigo); color: #fff; }
+  .on-indigo .muted { color: var(--color-mist-2); }
+  .on-mist { background: var(--color-mist); }
+
+  /* Letter roll on hover (Casa Momo): two stacked copies of the label */
+  .roll { display: inline-grid; overflow: hidden; line-height: 1.3; vertical-align: top; }
+  .roll > span { grid-area: 1 / 1; transition: transform .6s var(--ease-out-expo); }
+  .roll > span + span { transform: translateY(105%); }
+  a:hover > .roll > span:first-child, button:hover > .roll > span:first-child, .roll-host:hover .roll > span:first-child { transform: translateY(-105%); }
+  a:hover > .roll > span + span, button:hover > .roll > span + span, .roll-host:hover .roll > span + span { transform: translateY(0); }
+
+  .img-cover { width: 100%; height: 100%; object-fit: cover; }
+  .rounded-arch { border-radius: 999px 999px var(--radius-md) var(--radius-md); }
 }
+
+/* ─── Motion (premium-site-kit attribute API, see src/scripts/motion.ts) ───────────────
+   Everything is visible without JS; the `js` class on <html> arms the initial states. */
+html.js [data-reveal] { opacity: 0; transform: translateY(28px); }
+html.js [data-clip] { clip-path: inset(100% 0 0 0); }
+html.js [data-hero-rise] { opacity: 0; transform: translateY(24px); }
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal], html.js [data-clip], html.js [data-hero-rise] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .roll > span { transition: none; }
+}
+
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Lightbox (Gallery, PhotoGrid) */
+  .lightbox { max-width: 100vw; max-height: 100vh; width: 100vw; height: 100dvh; margin: 0; padding: 0; border: 0; background: rgb(30 36 74 / .96); color: #fff; }
+  .lightbox::backdrop { background: rgb(30 36 74 / .6); }
+  .lightbox figure { height: 100%; display: grid; place-items: center; grid-template-rows: 1fr auto; padding: 4.5rem 1rem 1.5rem; gap: 1rem; }
+  .lightbox img { max-height: calc(100dvh - 9rem); max-width: 100%; object-fit: contain; border-radius: var(--radius-sm); }
+  .lightbox figcaption { font-size: 1rem; text-align: center; }
+  .lb-btn { position: absolute; width: 52px; height: 52px; display: grid; place-items: center; color: #fff; cursor: pointer; }
+  .lb-btn svg { width: 28px; height: 28px; }
+  .lb-close { top: 1rem; right: 1rem; }
+  .lb-close svg { transform: rotate(45deg); }
+  .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%) rotate(180deg); }
+  .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+/* Rich text of blog posts stays on brand */
+.ricos-content { color: var(--color-foreground); font-family: var(--font-sans); }
+
+/* Blog (Wix blog module pages) */
+.blog-page { padding-top: calc(var(--header-h) + clamp(3rem, 7vw, 6rem)); padding-bottom: var(--section); }
+.blog-title { font-size: var(--step-5); margin: 0.75rem 0 clamp(2rem, 5vw, 4rem); }
+.post-title { font-size: var(--step-4); margin-top: 0.75rem; text-transform: none; letter-spacing: 0; line-height: 1.12; }
+.blog-page article { max-width: 46rem; }
+.blog-page h2, .blog-page h3 { font-family: var(--font-display); font-weight: 400; }
+.blog-page .eyebrow { font-size: var(--step--2); letter-spacing: 0.32em; text-transform: uppercase; color: var(--color-muted-foreground); }

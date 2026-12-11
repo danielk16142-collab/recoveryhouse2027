@@ -71,8 +71,9 @@ const postCategories = inIdOrder(post.categoryIds, allCategories);
 const head = seoTagsServiceConfig ? {} : { title: post.seoTitle, description: post.seoDescription };
 ---
 
-<SiteLayout {...head}>
+<SiteLayout {...head} translated={false}>
   <SEO.Tags seoTagsServiceConfig={seoTagsServiceConfig} slot="seo-tags" />
+  <div class="blog-page wrap">
 
   <article class="mx-auto max-w-3xl">
     {
@@ -89,7 +90,7 @@ const head = seoTagsServiceConfig ? {} : { title: post.seoTitle, description: po
         </p>
       )
     }
-    <h1 class="mt-2 text-3xl font-semibold tracking-tight">{post.title}</h1>
+    <h1 class="display post-title">{post.title}</h1>
     <p class="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
       {post.authorAvatarUrl && <img src={post.authorAvatarUrl} alt="" width="24" height="24" class="h-6 w-6 rounded-full object-cover" />}
       {post.authorName && <span>{post.authorName}</span>}
@@ -140,4 +141,5 @@ const head = seoTagsServiceConfig ? {} : { title: post.seoTitle, description: po
       )
     }
   </article>
+  </div>
 </SiteLayout>

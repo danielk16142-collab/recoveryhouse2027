@@ -34,3 +34,6 @@ npm-install.log
 .seed-exit
 *.zip
 .claude/skills/
+.wrangler/
+dist/
+.wix/

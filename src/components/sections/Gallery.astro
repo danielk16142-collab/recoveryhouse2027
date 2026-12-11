@@ -1,0 +1,64 @@
+---
+// Horizontal house gallery (pinned on desktop, swipe on phones) that opens a lightbox.
+import { Image, getImage } from "astro:assets";
+import Icon from "../ui/Icon.astro";
+import type { Lang } from "../../i18n/ui";
+import { t, href } from "../../i18n/utils";
+import { houseShots } from "../../data/gallery";
+
+interface Props { lang: Lang; count?: number; cta?: boolean }
+const { lang, count = 10, cta = true } = Astro.props;
+const d = t(lang);
+const shots = houseShots.slice(0, count);
+const large = await Promise.all(shots.map((s) => getImage({ src: s.src, width: 2000 })));
+---
+
+<section class="gallery" id="the-house" data-hscroll>
+  <div class="g-track" data-hscroll-track>
+    <div class="g-intro">
+      <p class="kicker muted" data-reveal>{d.house.kicker}</p>
+      <h2 class="display g-title" data-split>{d.house.title} <span class="script">{d.house.titleScript}</span></h2>
+      <p class="g-body" data-reveal>{d.house.body}</p>
+      {cta && <a class="btn btn-ghost" href={href(lang, "/the-house")} data-reveal>{d.house.cta}</a>}
+    </div>
+    {
+      shots.map((s, i) => (
+        <a href={large[i].src} class:list={["g-item", `g-${i % 3}`]} data-lb data-alt={s.alt[lang]}>
+          <Image src={s.src} alt={s.alt[lang]} widths={[480, 800, 1200]} sizes="(max-width: 900px) 80vw, 34vw" class="img-cover" />
+        </a>
+      ))
+    }
+    <span class="g-end" aria-hidden="true"></span>
+  </div>
+</section>
+
+<dialog class="lightbox" data-lightbox aria-label={d.house.kicker}>
+  <figure>
+    <img src="" alt="" />
+    <figcaption data-lb-cap></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-close" data-lb-close aria-label={d.nav.close}><Icon name="plus" /></button>
+  <button type="button" class="lb-btn lb-prev" data-lb-prev aria-label="Previous"><Icon name="arrow" /></button>
+  <button type="button" class="lb-btn lb-next" data-lb-next aria-label="Next"><Icon name="arrow" /></button>
+</dialog>
+
+<style>
+  .gallery { padding-block: var(--section); overflow: hidden; }
+  .g-track { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); padding-inline: var(--gutter); width: max-content; }
+  .g-intro { width: min(440px, 80vw); flex: none; display: grid; gap: 1.25rem; align-content: center; padding-right: 2vw; justify-items: start; }
+  .g-title { font-size: var(--step-5); margin: 0; }
+  .g-item { flex: none; display: block; border-radius: var(--radius-md); overflow: hidden; height: min(62svh, 620px); }
+  .g-item :global(img) { transition: transform 1.4s var(--ease-out-expo); }
+  .g-item:hover :global(img) { transform: scale(1.05); }
+  .g-0 { aspect-ratio: 4 / 5; }
+  .g-1 { aspect-ratio: 3 / 2; height: min(48svh, 480px); align-self: flex-end; }
+  .g-2 { aspect-ratio: 3 / 4; height: min(54svh, 540px); align-self: flex-start; }
+  .g-end { width: 1px; flex: none; }
+  @media (max-width: 900px) {
+    .gallery { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+    .g-track { align-items: stretch; }
+    .g-intro { scroll-snap-align: start; }
+    .g-item, .g-1, .g-2 { height: 62svh; max-height: 520px; align-self: center; scroll-snap-align: center; }
+  }
+
+</style>

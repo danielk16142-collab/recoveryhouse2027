@@ -1,46 +1,354 @@
 ---
-// The site chrome for every blog page — THIS file (header/footer/nav) plus the @theme
-// token block in src/styles/global.css are what you brand. Keep the <slot name="seo-tags" />
-// in <head> and the global.css import. (If another vertical is also deployed, its SiteLayout
-// won; merge a Blog nav link there instead.)
+// Site chrome for every page: header (logo centred, links split either side), language switch,
+// the WhatsApp "Reserve" tab, the mobile Packages/WhatsApp bar and the indigo footer.
+// Keep the <slot name="seo-tags" /> in <head> and the global.css import (Wix blog module).
 //
-// One source of head tags per page: a page that renders <SEO.Tags> (the post and category item
-// pages, when the SEO service resolved) passes NO title/description here — the service owns them,
-// including the owner's dashboard overrides. A page at a fixed address (home, the feed) passes none
-// either: Wix adds the ones the owner sets in the dashboard (guides/seo.md). A page of one item with
-// no SEO service (a tag) passes its own.
+// Head tags: pages at fixed addresses pass NO title/description. Wix adds the ones the owner sets
+// in the dashboard (guides/seo.md). Post/category pages render <SEO.Tags> into the seo-tags slot;
+// a tag page passes its own title.
 import "../styles/global.css";
+import Logo from "../components/brand/Logo.astro";
+import Icon from "../components/ui/Icon.astro";
+import { languages, defaultLang, type Lang } from "../i18n/ui";
+import { meta } from "../i18n/pages";
+import { t, href, langs, parsePath, wa, waGreeting, WHATSAPP_DISPLAY, EMAIL, SOCIAL, SITE_URL } from "../i18n/utils";
 
 interface Props {
   title?: string;
   description?: string;
+  lang?: Lang;
+  /** Language-neutral path of this page ("/packages"), for the switch and hreflang. */
+  path?: string;
+  /** Pages that exist only in some languages (blog posts) turn the switch off. */
+  translated?: boolean;
+  schema?: Record<string, unknown>;
 }
-const { title, description } = Astro.props;
+const parsed = parsePath(Astro.url.pathname);
+const {
+  title,
+  description,
+  lang = parsed.lang,
+  path = parsed.path,
+  translated = true,
+  schema,
+} = Astro.props;
+const d = t(lang);
+// Fixed pages carry their own title/description per language (Wix's page-name defaults can't
+// tell /es/packages from /es). Blog pages leave this to the Wix SEO service.
+const own = translated ? meta[lang][path] : undefined;
+const pageTitle = title ?? own?.[0];
+const pageDesc = description ?? own?.[1];
+const ogImage = new URL("/og.jpg", SITE_URL).href;
+const year = new Date().getFullYear();
+
+const left = [
+  { label: d.nav.packages, to: "/packages" },
+  { label: d.nav.house, to: "/the-house" },
+  { label: d.nav.care, to: "/care" },
+];
+const right = [
+  { label: d.nav.wellness, to: "/wellness" },
+  { label: d.nav.faq, to: "/faq" },
+  { label: d.nav.blog, to: "/blog" },
+];
+const all = [...left, ...right, { label: d.nav.contact, to: "/contact" }];
+const here = (to: string) => path === to || (to !== "/" && path.startsWith(to + "/"));
+
+const business = {
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "@id": `${SITE_URL}/#business`,
+  name: "Recovery House Medellín",
+  description: d.meta.homeDesc,
+  url: SITE_URL,
+  email: EMAIL,
+  telephone: "+573105913708",
+  logo: `${SITE_URL}/favicon.svg`,
+  slogan: "Un espacio con amor",
+  areaServed: "Medellín, Colombia",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Medellín",
+    addressRegion: "Antioquia",
+    addressCountry: "CO",
+  },
+  amenityFeature: d.amenities.items.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+  priceRange: "390.000 COP – 370.000 COP / day",
+  currenciesAccepted: "COP",
+  sameAs: [SOCIAL.instagram, SOCIAL.facebook],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} class="no-js">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    {title && <title>{title}</title>}
-    {description && <meta name="description" content={description} />}
+    <script is:inline>document.documentElement.classList.replace("no-js", "js");</script>
+    {pageTitle && <title>{pageTitle}</title>}
+    {pageDesc && <meta name="description" content={pageDesc} />}
+    {translated && <link rel="canonical" href={SITE_URL + href(lang, path)} />}
+    {pageTitle && <meta property="og:title" content={pageTitle} />}
+    {pageDesc && <meta property="og:description" content={pageDesc} />}
+    {translated && <meta property="og:image" content={ogImage} />}
+    {translated && <meta property="og:type" content="website" />}
+    {translated && <meta property="og:locale" content={{ en: "en_US", fr: "fr_FR", es: "es_CO" }[lang]} />}
+    {translated && <meta name="twitter:card" content="summary_large_image" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#3e4987" />
+    <meta name="author" content="Dany Designs" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {
+      translated &&
+        langs.map((l) => <link rel="alternate" hreflang={l} href={SITE_URL + href(l, path)} />)
+    }
+    {translated && <link rel="alternate" hreflang="x-default" href={SITE_URL + href(defaultLang, path)} />}
+    {path === "/" && <script type="application/ld+json" set:html={JSON.stringify(business)} />}
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <slot name="seo-tags" />
   </head>
-  <body>
-    <header class="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
-      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="/" class="text-base font-bold tracking-tight text-foreground no-underline">Brand Name</a>
-        <nav class="flex items-center gap-6 text-sm">
-          <a href="/blog" class="text-foreground no-underline transition-colors hover:text-muted-foreground">Blog</a>
+  <body data-lang={lang}>
+    <a class="skip" href="#main">{d.nav.skip}</a>
+
+    <header class="site-header" data-header>
+      <div class="header-inner wrap">
+        <nav class="nav-side nav-left" aria-label="Primary">
+          {
+            left.map((l) => (
+              <a href={href(lang, l.to)} class="nav-link" aria-current={here(l.to) ? "page" : undefined}>
+                <span class="roll"><span>{l.label}</span><span aria-hidden="true">{l.label}</span></span>
+              </a>
+            ))
+          }
         </nav>
+
+        <a href={href(lang, "/")} class="brand" aria-label="Recovery House Medellín, home">
+          <Logo class="brand-logo" decorative />
+        </a>
+
+        <div class="nav-side nav-right">
+          <nav aria-label="Secondary" class="nav-right-links">
+            {
+              right.map((l) => (
+                <a href={href(lang, l.to)} class="nav-link" aria-current={here(l.to) ? "page" : undefined}>
+                  <span class="roll"><span>{l.label}</span><span aria-hidden="true">{l.label}</span></span>
+                </a>
+              ))
+            }
+          </nav>
+          {
+            translated && (
+              <div class="lang" aria-label={d.nav.language} role="group">
+                {langs.map((l) => (
+                  <a href={href(l, path)} hreflang={l} lang={l} aria-current={l === lang ? "true" : undefined} title={languages[l]}>
+                    {l.toUpperCase()}
+                  </a>
+                ))}
+              </div>
+            )
+          }
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+            <span>{d.nav.menu}</span>
+            <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
       </div>
+      <a href={wa(waGreeting[lang])} class="reserve-tab" target="_blank" rel="noopener" data-magnetic>
+        <Icon name="whatsapp" />
+        <span class="roll"><span>{d.nav.reserve}</span><span aria-hidden="true">{d.nav.reserve}</span></span>
+      </a>
     </header>
-    <main class="mx-auto max-w-6xl px-6 pb-24 pt-10">
+
+    <div id="menu" class="menu on-indigo" hidden data-menu>
+      <div class="menu-top wrap">
+        <Logo class="menu-logo" decorative />
+        <button class="menu-close" type="button" data-menu-close>{d.nav.close}</button>
+      </div>
+      <nav class="menu-links wrap" aria-label="Menu">
+        {
+          all.map((l, i) => (
+            <a href={href(lang, l.to)} aria-current={here(l.to) ? "page" : undefined}>
+              <span class="menu-num">0{i + 1}</span>
+              {l.label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="menu-foot wrap">
+        {
+          translated && (
+            <div class="lang lang-lg" aria-label={d.nav.language} role="group">
+              {langs.map((l) => (
+                <a href={href(l, path)} hreflang={l} lang={l} aria-current={l === lang ? "true" : undefined}>
+                  {languages[l]}
+                </a>
+              ))}
+            </div>
+          )
+        }
+        <a href={wa(waGreeting[lang])} class="btn btn-primary" target="_blank" rel="noopener">
+          <Icon name="whatsapp" />{d.common.reserveWhatsapp}
+        </a>
+      </div>
+    </div>
+
+    <main id="main">
       <slot />
     </main>
-    <footer class="border-t border-border px-6 py-10 text-center text-sm text-muted-foreground">
-      © Brand Name
+
+    <footer class="site-footer on-indigo">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <Logo class="footer-logo" decorative />
+          <p class="footer-tag">
+            <span class="script">{d.common.tagline}</span>
+            {lang !== "es" && <span class="kicker muted block mt-4">{d.common.taglineTr}</span>}
+          </p>
+        </div>
+        <div>
+          <p class="kicker footer-h">{d.footer.explore}</p>
+          <ul class="footer-list">
+            {all.map((l) => <li><a href={href(lang, l.to)}>{l.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="kicker footer-h">{d.footer.contact}</p>
+          <ul class="footer-list">
+            <li><a href={wa(waGreeting[lang])} target="_blank" rel="noopener">WhatsApp {WHATSAPP_DISPLAY}</a></li>
+            <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li>{d.common.area}</li>
+          </ul>
+          <p class="kicker footer-h mt-10">{d.footer.follow}</p>
+          <ul class="footer-social">
+            <li><a href={SOCIAL.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a></li>
+            <li><a href={SOCIAL.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" data-marquee>
+          {[0, 1].map(() => (
+            <span class="marquee-item">Recovery House <i class="marquee-bird"></i> Medellín <i class="marquee-bird"></i></span>
+          ))}
+        </div>
+      </div>
+
+      <div class="wrap footer-base">
+        <p>© {year} Recovery House Medellín. {d.footer.rights}</p>
+        <a href={href(lang, "/terms")}>{d.footer.terms}</a>
+        <p>{d.footer.credit}</p>
+      </div>
     </footer>
+
+    <nav class="mobile-bar" aria-label="Quick actions">
+      <a href={href(lang, "/packages")}>{d.nav.packages}</a>
+      <a href={wa(waGreeting[lang])} target="_blank" rel="noopener" class="mobile-bar-wa"><Icon name="whatsapp" />WhatsApp</a>
+    </nav>
+
+    <script>
+      import "../scripts/motion";
+    </script>
   </body>
 </html>
+
+<style>
+  .skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: #fff; padding: 0.75rem 1.25rem; }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h);
+    color: var(--color-indigo);
+    transition: background-color .6s var(--ease-soft), box-shadow .6s var(--ease-soft), transform .7s var(--ease-out-expo);
+  }
+  .site-header.is-scrolled { background: rgb(255 255 255 / .88); backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgb(62 73 135 / .08); }
+  .site-header.is-hidden { transform: translateY(calc(-100% - 30px)); }
+  .header-inner { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; padding-right: calc(var(--gutter) + 9.5rem); }
+  .nav-side { display: flex; align-items: center; gap: clamp(1.25rem, 2vw, 2.25rem); }
+  .nav-right { justify-content: flex-end; }
+  .nav-right-links { display: flex; gap: clamp(1.25rem, 2vw, 2.25rem); }
+  .nav-link { font-size: 0.875rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; padding-block: 0.5rem; position: relative; }
+  .nav-link[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.15rem; height: 1px; background: var(--color-teal); }
+  .brand { display: block; }
+  :global(.brand-logo) { height: 62px; width: auto; display: block; }
+  .lang { display: flex; gap: 0.25rem; font-size: 0.8125rem; letter-spacing: 0.12em; }
+  .lang a { text-decoration: none; padding: 0.5rem 0.35rem; opacity: .62; transition: opacity .3s; min-width: 32px; text-align: center; }
+  .lang a:hover, .lang a[aria-current] { opacity: 1; }
+  .lang a[aria-current] { text-decoration: underline; text-decoration-color: var(--color-teal); text-underline-offset: 6px; }
+  .menu-btn { display: none; align-items: center; gap: 0.75rem; font-size: 0.875rem; letter-spacing: 0.14em; text-transform: uppercase; min-height: 44px; padding-inline: 0.25rem; cursor: pointer; }
+  .menu-lines { display: grid; gap: 6px; width: 26px; }
+  .menu-lines i { height: 1px; background: currentColor; display: block; }
+  .menu-lines i + i { width: 65%; justify-self: end; }
+
+  /* Reserve tab, top right (Vesuvio/Tasso "Book" tab) */
+  .reserve-tab {
+    position: absolute; top: 0; right: var(--gutter); height: calc(var(--header-h) + 14px);
+    display: inline-flex; align-items: flex-end; gap: 0.6rem; padding: 0 1.4rem 1.1rem;
+    background: var(--color-indigo); color: #fff; text-decoration: none;
+    border-radius: 0 0 999px 999px; font-size: 0.875rem; letter-spacing: 0.16em; text-transform: uppercase;
+    transition: height .6s var(--ease-out-expo), background-color .4s;
+  }
+  .reserve-tab:hover { height: calc(var(--header-h) + 26px); }
+  .reserve-tab :global(svg) { width: 20px; height: 20px; margin-bottom: 1px; }
+
+  @media (max-width: 1180px) {
+    .header-inner { grid-template-columns: auto 1fr auto; padding-right: var(--gutter); }
+    .nav-left, .nav-right-links, .nav-right > .lang { display: none; }
+    .brand { grid-column: 1; grid-row: 1; }
+    .nav-right { grid-column: 3; }
+    .menu-btn { display: inline-flex; }
+    :global(.brand-logo) { height: 54px; }
+    .reserve-tab { display: none; }
+  }
+
+  /* Full-screen menu */
+  .menu { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; overflow-y: auto; }
+  .menu[hidden] { display: none; }
+  .menu-top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
+  :global(.menu-logo) { height: 54px; width: auto; color: #fff; }
+  .menu-close { font-size: 0.875rem; letter-spacing: 0.14em; text-transform: uppercase; min-height: 44px; cursor: pointer; }
+  .menu-links { display: flex; flex-direction: column; gap: 0.15rem; padding-block: 2rem; flex: 1; justify-content: center; }
+  .menu-links a { font-family: var(--font-display); font-size: var(--step-4); line-height: 1.15; text-decoration: none; text-transform: uppercase; display: flex; align-items: baseline; gap: 1rem; }
+  .menu-links a[aria-current="page"] { color: var(--color-mist-2); }
+  .menu-num { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.2em; color: var(--color-mist-2); }
+  .menu-foot { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; padding-bottom: 6rem; }
+  .lang-lg { font-size: 1rem; gap: 1rem; }
+
+  /* Footer */
+  .site-footer { padding-top: var(--section); overflow: hidden; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 3rem; }
+  :global(.footer-logo) { width: min(300px, 70%); height: auto; color: #fff; }
+  .footer-tag { margin-top: 2rem; font-size: var(--step-2); }
+  .footer-h { color: var(--color-mist-2); margin-bottom: 1.25rem; }
+  .footer-list { display: grid; gap: 0.6rem; }
+  .footer-list a { text-decoration: none; }
+  .footer-list a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--color-teal); }
+  .footer-social { display: flex; gap: 0.5rem; }
+  .footer-social a { display: inline-grid; place-items: center; width: 44px; height: 44px; }
+  .footer-social :global(svg) { width: 22px; height: 22px; }
+  .marquee { margin-top: var(--section); color: var(--color-teal); white-space: nowrap; overflow: hidden; }
+  .marquee-track { display: inline-flex; will-change: transform; }
+  .marquee-item { font-family: var(--font-display); font-size: clamp(4.5rem, 2rem + 12vw, 15rem); line-height: 1; text-transform: uppercase; padding-right: 0.3em; display: inline-flex; align-items: center; gap: 0.3em; }
+  .marquee-bird { display: inline-block; width: 0.9em; height: 0.6em; background: url("/bird.svg") center / contain no-repeat; }
+  .footer-base { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content: space-between; padding-block: 2.5rem; margin-top: 2rem; border-top: 1px solid rgb(255 255 255 / .16); font-size: 0.875rem; color: var(--color-mist-2); }
+  .footer-base a { text-decoration: none; }
+  .footer-base a:hover { color: #fff; }
+  @media (max-width: 900px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Mobile quick bar */
+  .mobile-bar { display: none; }
+  @media (max-width: 760px) {
+    .mobile-bar {
+      position: fixed; left: 0.75rem; right: 0.75rem; bottom: max(0.75rem, env(safe-area-inset-bottom)); z-index: 45;
+      display: grid; grid-template-columns: 1fr 1fr; border-radius: 999px; overflow: hidden;
+      box-shadow: 0 10px 30px rgb(62 73 135 / .22);
+    }
+    .mobile-bar a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 54px; text-decoration: none; font-size: 0.875rem; letter-spacing: 0.12em; text-transform: uppercase; background: #fff; color: var(--color-indigo); }
+    .mobile-bar .mobile-bar-wa { background: var(--color-indigo); color: #fff; }
+    .mobile-bar :global(svg) { width: 20px; height: 20px; }
+    .site-footer { padding-bottom: 5rem; }
+  }
+</style>

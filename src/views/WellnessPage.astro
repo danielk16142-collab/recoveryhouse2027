@@ -1,0 +1,18 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Wellness from "../components/sections/Wellness.astro";
+import FinalCta from "../components/sections/FinalCta.astro";
+import type { Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<SiteLayout lang={lang} path="/wellness">
+  <div class="w-top"><Wellness lang={lang} h1 /></div>
+  <FinalCta lang={lang} />
+</SiteLayout>
+
+<style>
+  .w-top :global(.wellness) { padding-top: calc(var(--header-h) + var(--section) * 0.6); }
+</style>

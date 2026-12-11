@@ -1,0 +1,64 @@
+---
+// The recovery journey: a teal flight line draws itself through six steps.
+import Bird from "../brand/Bird.astro";
+import type { Lang } from "../../i18n/ui";
+import { t } from "../../i18n/utils";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+
+<section class="section journey on-mist" data-flight>
+  <div class="wrap">
+    <div class="j-head">
+      <p class="kicker muted" data-reveal>{d.journey.kicker}</p>
+      <h2 class="display j-title" data-split>{d.journey.title} <span class="script">{d.journey.titleScript}</span> {d.journey.titleB}</h2>
+    </div>
+    <div class="j-body">
+      <svg class="j-line" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M20 0 C 38 120, 2 240, 20 360 S 38 600, 20 720 S 2 900, 20 1000" pathLength="1" data-flight-path />
+      </svg>
+      <ol class="j-steps">
+        {
+          d.journey.steps.map((s, i) => (
+            <li class="j-step" data-step>
+              <span class="j-dot" aria-hidden="true"></span>
+              <span class="kicker muted">0{i + 1}</span>
+              <h3 class="j-h">{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <Bird class="j-bird" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .j-head { text-align: center; max-width: 960px; margin: 0 auto clamp(3rem, 6vw, 6rem); }
+  .j-title { font-size: var(--step-5); margin-top: 1rem; }
+  .j-body { position: relative; max-width: 980px; margin-inline: auto; }
+  .j-line { position: absolute; left: 50%; top: 0; height: 100%; width: 40px; transform: translateX(-50%); overflow: visible; }
+  .j-line path { fill: none; stroke: var(--color-teal); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .j-steps { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); position: relative; }
+  .j-step { position: relative; width: calc(50% - 3.5rem); display: grid; gap: 0.5rem; }
+  .j-step:nth-child(odd) { justify-self: start; text-align: right; }
+  .j-step:nth-child(even) { justify-self: end; }
+  .j-dot { position: absolute; top: 0.4rem; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 1px solid var(--color-teal); }
+  .j-step:nth-child(odd) .j-dot { right: calc(-3.5rem - 6.5px); }
+  .j-step:nth-child(even) .j-dot { left: calc(-3.5rem - 6.5px); }
+  .j-h { font-size: var(--step-3); margin: 0; line-height: 1.15; }
+  .j-step p { max-width: 38ch; }
+  .j-step:nth-child(odd) p { margin-left: auto; }
+  :global(.j-bird) { position: absolute; left: 50%; bottom: -3.5rem; width: 56px; transform: translateX(-50%); }
+  :global(.j-bird) :global(path) { fill: var(--color-teal); }
+  @media (max-width: 760px) {
+    .j-line { left: 6px; transform: none; }
+    .j-step, .j-step:nth-child(odd), .j-step:nth-child(even) { width: auto; justify-self: stretch; text-align: left; padding-left: 2.75rem; }
+    .j-step:nth-child(odd) .j-dot, .j-step:nth-child(even) .j-dot { left: 26px; right: auto; transform: translateX(-50%); }
+    .j-step:nth-child(odd) p { margin-left: 0; }
+    :global(.j-bird) { left: 0; transform: none; width: 44px; }
+  }
+</style>
