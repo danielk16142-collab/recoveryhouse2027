@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,500&display=swap');
 @import 'tailwindcss';
 
 /* ─── Recovery House Medellín design system ─────────────────────────────────────────────
@@ -36,7 +36,7 @@
 
   --font-sans: 'Poppins', system-ui, sans-serif;
   --font-display: 'Italiana', 'Times New Roman', serif;
-  --font-script: 'Ruthligos', 'Mrs Saint Delafield', cursive;
+  --font-script: 'Cormorant Garamond', Georgia, serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -108,21 +108,22 @@
     letter-spacing: 0.02em;
     line-height: 1.08;
   }
-  /* One accent word per headline, in the logo's brush script */
+  /* One accent word per headline, in a readable italic serif */
   .script {
     font-family: var(--font-script);
+    font-style: italic;
+    font-weight: 500;
     text-transform: none;
     letter-spacing: 0;
-    font-size: 1.32em;
-    line-height: 0.75;
+    font-size: 1.12em;
+    line-height: 1;
     display: inline-block;
-    padding-inline: 0.06em 0.12em;
-    transform: translateY(0.08em);
+    padding-inline: 0.02em 0.06em;
     color: var(--color-indigo);
   }
   .on-indigo .script { color: var(--color-teal); }
   /* room for the script's long descenders */
-  h1:has(.script), h2:has(.script), h3:has(.script), p.display:has(.script) { padding-bottom: 0.28em; }
+  h1:has(.script), h2:has(.script), h3:has(.script), p.display:has(.script) { padding-bottom: 0.08em; }
   .lede { font-size: var(--step-1); line-height: 1.6; font-weight: 400; max-width: 38ch; }
   .prose-rh { max-width: 62ch; }
   .muted { color: var(--color-muted-foreground); }

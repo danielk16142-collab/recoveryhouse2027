@@ -16,7 +16,7 @@ const shots = houseShots.slice(0, count);
   <div class="g-track" data-hscroll-track>
     <div class="g-intro">
       <p class="kicker muted" data-reveal>{d.house.kicker}</p>
-      <h2 class="display g-title" data-split>{d.house.title} <span class="script">{d.house.titleScript}</span></h2>
+      <h2 class="display g-title" data-split>{d.house.title}{" "}<span class="script">{d.house.titleScript}</span></h2>
       <p class="g-body" data-reveal>{d.house.body}</p>
       {cta && <a class="btn btn-ghost" href={href(lang, "/the-house")} data-reveal>{d.house.cta}</a>}
     </div>

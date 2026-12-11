@@ -263,10 +263,16 @@ function initMotion() {
 
   /* Arch photo grows with the scroll */
   $("[data-grow]").forEach((el) => {
-    gsap.fromTo(el, { clipPath: "inset(12% 22% 0% 22% round 999px 999px 0 0)" }, {
-      clipPath: "inset(0% 0% 0% 0% round 999px 999px 0 0)", ease: "none",
-      scrollTrigger: { trigger: el, start: "top 90%", end: "center 45%", scrub: true },
+    const small = window.matchMedia("(max-width: 700px)").matches;
+    const img = el.querySelector("img");
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: el, start: "top 95%", end: small ? "top 25%" : "center 50%", scrub: 0.8 },
+      defaults: { ease: "power2.out" },
     });
+    tl.fromTo(el, { clipPath: `inset(${small ? "6% 8%" : "10% 18%"} 0% round 999px 999px 0 0)` },
+      { clipPath: "inset(0% 0% 0% 0% round 999px 999px 0 0)" }, 0);
+    if (img) tl.fromTo(img, { scale: 1.25, filter: "brightness(1.15) saturate(0.8)" },
+      { scale: 1, filter: "brightness(1) saturate(1)" }, 0);
   });
 
   /* Headline lines rise in from a mask */
@@ -325,12 +331,19 @@ function initMotion() {
   $("[data-float]").forEach((el) => {
     const f = parseFloat(el.dataset.float || "20");
     const small = window.matchMedia("(max-width: 700px)").matches;
+    if (small) {
+      // Phones: each photo rises in and grows as it scrolls up, then drifts up and fades at the top
+      gsap.timeline({ scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 }, defaults: { ease: "none" } })
+        .fromTo(el, { y: 90, scale: 0.6, opacity: 0.2 }, { y: 0, scale: 1, opacity: 1, duration: 0.55 })
+        .to(el, { y: -60, scale: 1.12, opacity: 0.15, duration: 0.45 });
+      return;
+    }
     const tl = gsap.timeline({
       scrollTrigger: { trigger: el.closest("section") || el, start: "top bottom", end: "bottom top", scrub: 0.6 },
       defaults: { ease: "none" },
     });
-    tl.fromTo(el, { y: f * 5, scale: 0.55, opacity: 0.4 }, { y: -f * (small ? 12 : 9), scale: small ? 1.35 : 1.2, opacity: 1, duration: 0.65 })
-      .to(el, { y: -f * (small ? 20 : 14), scale: small ? 1.5 : 1.3, opacity: 0, duration: 0.35 });
+    tl.fromTo(el, { y: f * 5, scale: 0.55, opacity: 0.4 }, { y: -f * 9, scale: 1.2, opacity: 1, duration: 0.65 })
+      .to(el, { y: -f * 14, scale: 1.3, opacity: 0, duration: 0.35 });
   });
 
   /* Footer marquee */

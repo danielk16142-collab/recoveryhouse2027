@@ -35,7 +35,7 @@ const pebbles = [
       <div class="strip-head">
         <div>
           <p class="kicker muted" data-reveal>{d.strip.kicker}</p>
-          <h2 class="display strip-title" data-split>{d.strip.title} <span class="script">{d.strip.titleScript}</span> {d.strip.titleB}</h2>
+          <h2 class="display strip-title" data-split>{d.strip.title}{" "}<span class="script">{d.strip.titleScript}</span>{" "}{d.strip.titleB}</h2>
         </div>
         <p class="strip-note muted" data-reveal>{d.strip.note}</p>
       </div>
@@ -69,7 +69,7 @@ const pebbles = [
       </div>
       <div class="welcome-text">
         <p class="kicker muted" data-reveal>{d.welcome.kicker}</p>
-        <h2 class="display welcome-title" data-split>{d.welcome.title} <span class="script">{d.welcome.titleScript}</span> {d.welcome.titleB}</h2>
+        <h2 class="display welcome-title" data-split>{d.welcome.title}{" "}<span class="script">{d.welcome.titleScript}</span>{" "}{d.welcome.titleB}</h2>
         {d.welcome.body.map((p) => <p data-reveal>{p}</p>)}
         <div class="clinics" data-reveal>
           <p class="kicker muted">{d.welcome.clinicsTitle}</p>
@@ -95,7 +95,7 @@ const pebbles = [
     }
     <Bird class="feel-bird" />
     <p class="display feel-text" data-split>
-      {d.feel.lineA}<br /><span class="script">{d.feel.lineScript}</span> {d.feel.lineB}
+      {d.feel.lineA}<br /><span class="script">{d.feel.lineScript}</span>{" "}{d.feel.lineB}
     </p>
   </section>
 
@@ -118,7 +118,8 @@ const pebbles = [
   .statement-text { font-family: var(--font-sans); font-weight: 300; font-size: var(--step-3); line-height: 1.4; max-width: 28ch; margin: 0 auto; text-align: center; text-transform: none; letter-spacing: 0; }
   .arch-wrap { margin: clamp(3rem, 7vw, 7rem) auto 0; max-width: 1100px; }
   .arch { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 999px 999px 0 0; }
-  .arch :global(img) { height: 112%; margin-top: -6%; }
+  .arch :global(img) { height: 112%; margin-top: -6%; transform-origin: 50% 70%; }
+  @media (max-width: 700px) { .arch { aspect-ratio: 4 / 5; } .arch-wrap { margin-top: 2.5rem; } }
 
   .welcome { padding-top: 0; }
   .welcome-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 7vw, 8rem); align-items: center; }
@@ -130,7 +131,7 @@ const pebbles = [
   @media (max-width: 900px) { .welcome-grid { grid-template-columns: 1fr; } .welcome-media { aspect-ratio: 4 / 3; } }
 
   .feel { position: relative; min-height: clamp(640px, 110svh, 1100px); display: grid; place-items: center; overflow: hidden; padding: var(--section) var(--gutter); text-align: center; }
-  .feel-text { font-size: var(--step-5); line-height: 1.05; margin: 0; position: relative; z-index: 2; max-width: 12ch; }
+  .feel-text { font-size: var(--step-5); line-height: 1.05; margin: 0; position: relative; z-index: 2; max-width: 12ch; text-shadow: 0 0 18px #fff, 0 0 6px #fff; }
   :global(.feel-bird) { position: absolute; width: clamp(60px, 7vw, 110px); top: 14%; left: 50%; transform: translateX(-50%); }
   :global(.feel-bird) :global(path) { fill: none; stroke: var(--color-teal); stroke-width: 0.8; }
   .pebble { position: absolute; border-radius: 50%; overflow: hidden; z-index: 1; }
@@ -140,8 +141,17 @@ const pebbles = [
   .p4 { width: clamp(90px, 10vw, 170px); aspect-ratio: 1; left: 12%; bottom: 6%; }
   .p5 { width: clamp(70px, 6vw, 110px); aspect-ratio: 1; left: 58%; bottom: 3%; }
   .pebble { will-change: transform, opacity; }
+  /* Phones: title first, then the photos follow in a loose cascade, each rising and growing */
   @media (max-width: 700px) {
-    .p1 { left: -4%; top: 8%; } .p2 { right: 2%; top: 14%; } .p3 { right: -6%; bottom: 10%; }
-    .p4 { left: 2%; bottom: 6%; } .p5 { left: 46%; bottom: 2%; }
+    .feel { display: flex; flex-direction: column; align-items: center; min-height: 0; overflow: clip; padding-bottom: 4rem; }
+    :global(.feel-bird) { position: static; transform: none; order: 0; margin-bottom: 1.5rem; }
+    .feel-text { order: 1; margin-bottom: 3rem; }
+    .pebble { position: relative; inset: auto; order: 2; margin-top: -2.5rem; }
+    .pebble:first-of-type { margin-top: 0; }
+    .p1 { width: 62%; align-self: flex-start; }
+    .p2 { width: 44%; align-self: flex-end; }
+    .p3 { width: 52%; align-self: flex-start; margin-left: 10%; }
+    .p4 { width: 48%; align-self: flex-end; }
+    .p5 { width: 40%; align-self: center; }
   }
 </style>
