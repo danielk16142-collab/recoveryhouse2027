@@ -87,7 +87,7 @@ const business = {
     <script is:inline>document.documentElement.classList.replace("no-js", "js");</script>
     {pageTitle && <title>{pageTitle}</title>}
     {pageDesc && <meta name="description" content={pageDesc} />}
-    {translated && <link rel="canonical" href={SITE_URL + href(lang, path)} />}
+    {translated && <link rel="canonical" href={href(lang, path)} />}
     {pageTitle && <meta property="og:title" content={pageTitle} />}
     {pageDesc && <meta property="og:description" content={pageDesc} />}
     {translated && <meta property="og:image" content={ogImage} />}
@@ -101,9 +101,9 @@ const business = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     {
       translated &&
-        langs.map((l) => <link rel="alternate" hreflang={l} href={SITE_URL + href(l, path)} />)
+        langs.map((l) => <link rel="alternate" hreflang={l} href={href(l, path)} />)
     }
-    {translated && <link rel="alternate" hreflang="x-default" href={SITE_URL + href(defaultLang, path)} />}
+    {translated && <link rel="alternate" hreflang="x-default" href={href(defaultLang, path)} />}
     {path === "/" && <script type="application/ld+json" set:html={JSON.stringify(business)} />}
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <slot name="seo-tags" />

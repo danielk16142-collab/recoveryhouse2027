@@ -71,7 +71,7 @@ const en = {
       items: [
         "Private room with bathroom",
         "Complete specialized nutrition",
-        "24/7 professional assistance",
+        "24/7 nursing assistance",
         "Laundry service",
       ],
       note: "Stays of 10 days or more include basic transport: surgery day (with a nurse) and accompaniment to 1 revision.",
@@ -86,7 +86,7 @@ const en = {
       items: [
         "Private room with bathroom",
         "Complete specialized nutrition",
-        "24/7 professional assistance",
+        "24/7 nursing assistance",
         "Laundry service",
         "Airport transportation",
         "Accompaniment package",
@@ -98,7 +98,7 @@ const en = {
   ],
   amenities: {
     title: "In every stay",
-    items: ["Excellent location", "Outdoor spaces", "24/7 service", "Air conditioning", "TV with international channels"],
+    items: ["Excellent location", "Outdoor spaces", "24/7 nursing assistance", "Air conditioning", "TV with international channels"],
   },
   transport: {
     title: "Transportation",
@@ -159,8 +159,8 @@ const en = {
       { title: "Write to us", body: "Tell us your surgery date, your clinic and how many nights you need, on WhatsApp." },
       { title: "Arrival", body: "Your private room is ready. The team welcomes you and settles you in." },
       { title: "Surgery day", body: "With stays of 10 days or more, a nurse accompanies you on the day of your surgery." },
-      { title: "Recovering at the house", body: "Rest with 24/7 assistance, specialized meals, laundry and quiet gardens." },
-      { title: "Follow-up", body: "We accompany you to your revision so you never go alone." },
+      { title: "Recovering at the house", body: "Rest with 24/7 nursing assistance, specialized meals, laundry and quiet gardens." },
+      { title: "Updates to your surgeon", body: "During your stay, we send regular follow-ups on your recovery to your surgeon's team." },
       { title: "Going home", body: "You leave rested, cared for and ready for the next chapter." },
     ],
   },
@@ -325,7 +325,7 @@ const fr: Dict = {
       items: [
         "Chambre privée avec salle de bain",
         "Nutrition spécialisée complète",
-        "Assistance professionnelle 24 h/24",
+        "Assistance infirmière 24 h/24",
         "Service de blanchisserie",
       ],
       note: "Les séjours de 10 jours ou plus incluent le transport de base : le jour de la chirurgie (avec une infirmière) et l'accompagnement à 1 contrôle.",
@@ -340,7 +340,7 @@ const fr: Dict = {
       items: [
         "Chambre privée avec salle de bain",
         "Nutrition spécialisée complète",
-        "Assistance professionnelle 24 h/24",
+        "Assistance infirmière 24 h/24",
         "Service de blanchisserie",
         "Transport aéroport",
         "Forfait d'accompagnement",
@@ -352,7 +352,7 @@ const fr: Dict = {
   ],
   amenities: {
     title: "Dans chaque séjour",
-    items: ["Emplacement idéal", "Espaces extérieurs", "Service 24 h/24", "Climatisation", "TV avec chaînes internationales"],
+    items: ["Emplacement idéal", "Espaces extérieurs", "Assistance infirmière 24 h/24", "Climatisation", "TV avec chaînes internationales"],
   },
   transport: {
     title: "Transport",
@@ -413,8 +413,8 @@ const fr: Dict = {
       { title: "Écrivez-nous", body: "Indiquez-nous sur WhatsApp la date de votre chirurgie, votre clinique et le nombre de nuits." },
       { title: "Arrivée", body: "Votre chambre privée est prête. L'équipe vous accueille et vous installe." },
       { title: "Le jour de la chirurgie", body: "Pour les séjours de 10 jours ou plus, une infirmière vous accompagne le jour de votre chirurgie." },
-      { title: "La convalescence à la maison", body: "Reposez-vous avec une assistance 24 h/24, des repas spécialisés, la blanchisserie et des jardins paisibles." },
-      { title: "Le suivi", body: "Nous vous accompagnons à votre contrôle pour que vous n'y alliez jamais seul(e)." },
+      { title: "La convalescence à la maison", body: "Reposez-vous avec une assistance infirmière 24 h/24, des repas spécialisés, la blanchisserie et des jardins paisibles." },
+      { title: "Le lien avec votre chirurgien", body: "Pendant votre séjour, nous envoyons régulièrement des nouvelles de votre convalescence à l'équipe de votre chirurgien." },
       { title: "Le retour", body: "Vous repartez reposé(e), bien entouré(e) et prêt(e) pour la suite." },
     ],
   },
@@ -574,7 +574,7 @@ const es: Dict = {
       items: [
         "Habitación privada con baño",
         "Nutrición especializada completa",
-        "Asistencia profesional 24/7",
+        "Asistencia de enfermería 24/7",
         "Servicio de lavandería",
       ],
       note: "Las estadías de 10 días o más incluyen transporte básico: el día de la cirugía (con enfermera) y acompañamiento a 1 revisión.",
@@ -589,7 +589,7 @@ const es: Dict = {
       items: [
         "Habitación privada con baño",
         "Nutrición especializada completa",
-        "Asistencia profesional 24/7",
+        "Asistencia de enfermería 24/7",
         "Servicio de lavandería",
         "Transporte al aeropuerto",
         "Paquete de acompañamiento",
@@ -601,7 +601,7 @@ const es: Dict = {
   ],
   amenities: {
     title: "En cada estadía",
-    items: ["Excelente ubicación", "Espacios al aire libre", "Servicio 24/7", "Aire acondicionado", "TV con canales internacionales"],
+    items: ["Excelente ubicación", "Espacios al aire libre", "Asistencia de enfermería 24/7", "Aire acondicionado", "TV con canales internacionales"],
   },
   transport: {
     title: "Transporte",
@@ -662,8 +662,8 @@ const es: Dict = {
       { title: "Escríbenos", body: "Cuéntanos por WhatsApp la fecha de tu cirugía, tu clínica y cuántas noches necesitas." },
       { title: "Llegada", body: "Tu habitación privada está lista. El equipo te recibe y te instala." },
       { title: "Día de la cirugía", body: "En estadías de 10 días o más, una enfermera te acompaña el día de tu cirugía." },
-      { title: "Tu recuperación en la casa", body: "Descansa con asistencia 24/7, comidas especializadas, lavandería y jardines tranquilos." },
-      { title: "Control", body: "Te acompañamos a tu revisión para que nunca vayas sola." },
+      { title: "Tu recuperación en la casa", body: "Descansa con asistencia de enfermería 24/7, comidas especializadas, lavandería y jardines tranquilos." },
+      { title: "Contacto con tu cirujano", body: "Durante tu estadía, enviamos seguimientos de tu recuperación al equipo de tu cirujano." },
       { title: "Regreso a casa", body: "Te vas descansada, cuidada y lista para lo que sigue." },
     ],
   },

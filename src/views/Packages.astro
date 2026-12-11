@@ -16,7 +16,7 @@ const schema = {
   "@context": "https://schema.org",
   "@type": "OfferCatalog",
   name: p.kicker,
-  url: SITE_URL + href(lang, "/packages"),
+  url: href(lang, "/packages"),
   itemListElement: d.packages.map((pk) => ({
     "@type": "Offer",
     name: `${pk.label} · ${pk.name}`,

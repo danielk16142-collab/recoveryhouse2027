@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { fetchPosts } from "../wix/blog/posts";
 import type { PostSummary } from "../wix/blog/types";
-import { SITE_URL } from "../i18n/utils";
+import { SITE_URL, ES_URL } from "../i18n/utils";
 
 // Every published blog post, in every language, with hreflang links between translations.
 // Kept at the address the old Wix Editor site used, so Search Console keeps reading it.
@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
     if (!cursor) break;
   }
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const url = (p: PostSummary) => `${SITE_URL}/blog/${p.slug.split("/").map(encodeURIComponent).join("/")}`;
+  const url = (p: PostSummary) => `${p.language.toLowerCase().startsWith("es") ? ES_URL : SITE_URL}/blog/${p.slug.split("/").map(encodeURIComponent).join("/")}`;
   const short = (c: string) => c.toLowerCase().split("-")[0];
   const groups = new Map<string, PostSummary[]>();
   for (const p of all) if (p.translationId) groups.set(p.translationId, [...(groups.get(p.translationId) ?? []), p]);

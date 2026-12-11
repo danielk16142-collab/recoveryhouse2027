@@ -1,16 +1,16 @@
 import { defineMiddleware } from "astro:middleware";
 
-// The old Wix Editor site served Spanish on es.recoveryhouseinmedellin.com; the new site serves it
-// at /es on www. If a request ever reaches this app on the es. host, send it to the same page on
-// www, permanently. Behind Wix's proxy the public URL arrives on x-wix-forwarded-url.
-const WWW = "https://www.recoveryhouseinmedellin.com";
-const ES_PATHS: Record<string, string> = {
-  "/": "/es",
-  "/copy-of-home": "/es",
-  "/policies-and-conditions": "/es/terms",
-  "/services": "/es/care",
-  "/benefits": "/es/care",
-  "/testimonials": "/es",
+// Spanish lives on es.recoveryhouseinmedellin.com, as on the original Wix Editor site: Wix sends
+// www…/es/* to the subdomain, and requests on the es. host arrive here with the plain path
+// ("/packages"). Serve them from the /es pages, keep blog posts as they are, and send the old
+// Editor addresses to their new pages on the same host. The public URL comes on
+// x-wix-forwarded-url behind Wix's proxy.
+const ES_REDIRECTS: Record<string, string> = {
+  "/copy-of-home": "/",
+  "/policies-and-conditions": "/terms",
+  "/services": "/care",
+  "/benefits": "/care",
+  "/testimonials": "/",
 };
 
 export const onRequest = defineMiddleware((context, next) => {
@@ -22,10 +22,18 @@ export const onRequest = defineMiddleware((context, next) => {
     return next();
   }
   if (!url.hostname.startsWith("es.")) return next();
+  // Already rewritten to a Spanish page (the rewrite runs this middleware again).
+  const internal = context.url.pathname;
+  if (internal === "/es" || internal.startsWith("/es/")) return next();
+
   const path = url.pathname.replace(/\/+$/, "") || "/";
-  let to: string;
-  if (path.startsWith("/post/")) to = "/blog/" + path.slice(6);
-  else if (path.startsWith("/blog/") || path.startsWith("/es")) to = path;
-  else to = ES_PATHS[path] ?? "/es" + path;
-  return new Response(null, { status: 301, headers: { Location: WWW + to + url.search } });
+  const go = (to: string) =>
+    new Response(null, { status: 301, headers: { Location: `${url.origin}${to}${url.search}` } });
+
+  if (path.startsWith("/post/")) return go("/blog/" + path.slice(6));
+  if (ES_REDIRECTS[path]) return go(ES_REDIRECTS[path]);
+  if (path === "/es" || path.startsWith("/es/")) return go(path.slice(3) || "/");
+  // Posts, tags, categories, sitemaps, assets and Wix internals are language-neutral.
+  if (path.startsWith("/blog/") || path.startsWith("/_") || /\.[a-z0-9]+$/i.test(path)) return next();
+  return context.rewrite("/es" + (path === "/" ? "" : path));
 });

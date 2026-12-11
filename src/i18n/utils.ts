@@ -15,11 +15,19 @@ export function t(lang: Lang) {
   return ui[lang];
 }
 
-/** "/packages" in a language: "/packages", "/fr/packages", "/es/packages". */
+/** Spanish lives on its own subdomain, as on the original site (Wix sends www/es/* there). */
+export const ES_URL = "https://es.recoveryhouseinmedellin.com";
+
+/**
+ * Absolute URL of "/packages" in a language: www/packages, www/fr/packages, es.…/packages.
+ * Absolute on purpose: a page served on the es. host must not link to English or French
+ * pages relatively, or they would open on the Spanish subdomain.
+ */
 export function href(lang: Lang, path = "/") {
   const clean = path === "/" ? "" : path.replace(/\/$/, "");
-  if (lang === defaultLang) return clean || "/";
-  return `/${lang}${clean}` || `/${lang}`;
+  if (lang === "es") return ES_URL + (clean || "/");
+  if (lang === defaultLang) return SITE_URL + (clean || "/");
+  return `${SITE_URL}/${lang}${clean}`;
 }
 
 /** The language and language-neutral path of a URL pathname. */
