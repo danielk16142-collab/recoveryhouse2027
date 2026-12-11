@@ -1,0 +1,69 @@
+---
+// Real guest testimonials (verbatim, original language) in a swipe row with arrow buttons.
+import Icon from "../ui/Icon.astro";
+import type { Lang } from "../../i18n/ui";
+import { t } from "../../i18n/utils";
+import { testimonials } from "../../data/testimonials";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+// The visitor's language first (French visitors see English first), newest first within each.
+const first = lang === "es" ? "es" : "en";
+const list = [...testimonials.filter((r) => r.lang === first), ...testimonials.filter((r) => r.lang !== first)];
+const locale = { en: "en-US", fr: "fr-FR", es: "es-CO" }[lang];
+const when = (ym: string) => new Date(`${ym}-15T12:00:00Z`).toLocaleDateString(locale, { month: "long", year: "numeric" });
+const more = { en: ["Read more", "Show less"], fr: ["Lire la suite", "Réduire"], es: ["Leer más", "Ver menos"] }[lang];
+---
+
+<section class="section reviews on-mist" aria-labelledby="reviews-title">
+  <div class="wrap rv-head">
+    <div>
+      <p class="kicker muted" data-reveal>{d.reviews.kicker}</p>
+      <h2 id="reviews-title" class="display rv-title" data-split>{d.reviews.title}{" "}<span class="script">{d.reviews.titleScript}</span></h2>
+    </div>
+    <div class="rv-side">
+      <p class="rv-note muted" data-reveal>{d.reviews.note}</p>
+      <div class="rv-nav" data-rv-nav>
+        <button type="button" class="rv-btn rv-prev" data-rv-prev aria-label={d.reviews.prev}><Icon name="arrow" /></button>
+        <button type="button" class="rv-btn" data-rv-next aria-label={d.reviews.next}><Icon name="arrow" /></button>
+      </div>
+    </div>
+  </div>
+  <ul class="rv-track" data-rv-track>
+    {
+      list.map((r) => (
+        <li class="rv-card">
+          <span class="rv-mark" aria-hidden="true">“</span>
+          <blockquote class="rv-text" lang={r.lang} data-rv-text>{r.text}</blockquote>
+          <button type="button" class="rv-more" data-rv-more data-more={more[0]} data-less={more[1]} hidden>{more[0]}</button>
+          <p class="rv-who"><span class="rv-name">{r.name}</span><span class="rv-date">{when(r.date)}</span></p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .reviews { overflow: hidden; }
+  .rv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .rv-title { font-size: var(--step-5); margin: 0.75rem 0 0; }
+  .rv-side { display: grid; gap: 1.25rem; justify-items: start; max-width: 26rem; }
+  .rv-note { margin: 0; font-size: var(--step-0); line-height: 1.6; }
+  .rv-nav { display: flex; gap: 0.75rem; }
+  .rv-btn { width: 3.25rem; height: 3.25rem; border-radius: 50%; border: 1px solid var(--color-indigo); color: var(--color-indigo); background: #fff; display: grid; place-items: center; cursor: pointer; transition: background 0.3s, color 0.3s, opacity 0.3s; }
+  .rv-btn:hover, .rv-btn:active { background: var(--color-indigo); color: #fff; }
+  .rv-btn:disabled { opacity: 0.3; pointer-events: none; }
+  .rv-btn :global(svg) { width: 1.2rem; height: 1.2rem; }
+  .rv-prev :global(svg) { transform: rotate(180deg); }
+  .rv-track { list-style: none; margin: 0; display: flex; gap: clamp(1rem, 2vw, 1.5rem); align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding: 0 var(--gutter) 0.5rem; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .rv-track::-webkit-scrollbar { display: none; }
+  .rv-card { flex: none; width: min(24rem, 82vw); scroll-snap-align: start; background: #fff; border-radius: var(--radius-lg); padding: clamp(1.5rem, 3vw, 2.25rem); display: grid; gap: 1rem; box-shadow: 0 1px 0 var(--color-border); }
+  .rv-mark { font-family: var(--font-script); font-style: italic; font-size: 4rem; line-height: 0.6; height: 1.6rem; color: var(--color-teal-deep); }
+  .rv-text { margin: 0; font-size: var(--step-0); line-height: 1.65; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+  .rv-card.is-open .rv-text { -webkit-line-clamp: unset; display: block; }
+  .rv-more { justify-self: start; background: none; border: 0; padding: 0; font: inherit; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-indigo); text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; }
+  .rv-who { margin: 0.25rem 0 0; display: grid; gap: 0.15rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+  .rv-name { font-weight: 500; }
+  .rv-date { font-size: 0.85rem; color: var(--color-muted-foreground); }
+</style>

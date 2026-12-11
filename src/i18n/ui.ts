@@ -188,6 +188,14 @@ const en = {
     lineScript: "Heal",
     lineB: "beautifully",
   },
+  reviews: {
+    kicker: "Testimonials",
+    title: "In their own",
+    titleScript: "words",
+    note: "Real reviews from guests who recovered with us, shared in the language they wrote them in.",
+    prev: "Previous review",
+    next: "Next review",
+  },
   faq: {
     kicker: "Questions",
     title: "Good to",
@@ -434,6 +442,14 @@ const fr: Dict = {
     lineScript: "Guérissez",
     lineB: "en beauté",
   },
+  reviews: {
+    kicker: "Témoignages",
+    title: "Avec leurs propres",
+    titleScript: "mots",
+    note: "De vrais avis de patients qui ont fait leur convalescence chez nous, dans la langue où ils les ont écrits.",
+    prev: "Avis précédent",
+    next: "Avis suivant",
+  },
   faq: {
     kicker: "Questions",
     title: "Bon à",
@@ -674,6 +690,14 @@ const es: Dict = {
     lineA: "Siéntete en casa.",
     lineScript: "Sana",
     lineB: "con belleza",
+  },
+  reviews: {
+    kicker: "Testimonios",
+    title: "En sus propias",
+    titleScript: "palabras",
+    note: "Opiniones reales de pacientes que se recuperaron con nosotros, en el idioma en que las escribieron.",
+    prev: "Opinión anterior",
+    next: "Opinión siguiente",
   },
   faq: {
     kicker: "Preguntas",

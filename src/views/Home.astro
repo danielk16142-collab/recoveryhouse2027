@@ -9,6 +9,7 @@ import Gallery from "../components/sections/Gallery.astro";
 import Wellness from "../components/sections/Wellness.astro";
 import Faq from "../components/sections/Faq.astro";
 import FinalCta from "../components/sections/FinalCta.astro";
+import Reviews from "../components/sections/Reviews.astro";
 import Bird from "../components/brand/Bird.astro";
 import Icon from "../components/ui/Icon.astro";
 import type { Lang } from "../i18n/ui";
@@ -99,6 +100,7 @@ const pebbles = [
     </p>
   </section>
 
+  <Reviews lang={lang} />
   <Faq lang={lang} />
   <FinalCta lang={lang} />
 </SiteLayout>

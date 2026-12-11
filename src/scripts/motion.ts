@@ -373,6 +373,39 @@ function initMotion() {
     update();
   });
 
+  /* Testimonials: arrows step through the row; "read more" only where the text is clamped */
+  $("[data-rv-track]").forEach((track) => {
+    const box = track.closest("section")!;
+    const prev = box.querySelector<HTMLButtonElement>("[data-rv-prev]");
+    const next = box.querySelector<HTMLButtonElement>("[data-rv-next]");
+    const cards = () => [...track.children] as HTMLElement[];
+    const pad = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+    const step = (dir: 1 | -1) => {
+      const x = track.scrollLeft + pad();
+      const list = cards().map((el) => el.offsetLeft);
+      const target = dir > 0 ? list.find((l) => l > x + 4) : [...list].reverse().find((l) => l < x - 4);
+      track.scrollTo({ left: (target ?? (dir > 0 ? track.scrollWidth : 0)) - pad(), behavior: "smooth" });
+    };
+    const update = () => {
+      if (prev) prev.disabled = track.scrollLeft < 4;
+      if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    prev?.addEventListener("click", () => step(-1));
+    next?.addEventListener("click", () => step(1));
+    track.addEventListener("scroll", update, { passive: true });
+    update();
+    cards().forEach((card) => {
+      const text = card.querySelector<HTMLElement>("[data-rv-text]");
+      const btn = card.querySelector<HTMLButtonElement>("[data-rv-more]");
+      if (!text || !btn) return;
+      if (text.scrollHeight > text.clientHeight + 2) btn.hidden = false;
+      btn.addEventListener("click", () => {
+        const open = card.classList.toggle("is-open");
+        btn.textContent = open ? btn.dataset.less! : btn.dataset.more!;
+      });
+    });
+  });
+
   /* Footer marquee */
   $("[data-marquee]").forEach((track) => {
     const tween = gsap.to(track, { xPercent: -50, duration: 38, ease: "none", repeat: -1 });

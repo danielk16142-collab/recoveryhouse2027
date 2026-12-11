@@ -1,0 +1,37 @@
+---
+// Blog index for one language: only the posts written in that language (Wix post `language`).
+// Data is fetched server-side (SEO) and handed to the island as DTO props.
+import SiteLayout from "../layouts/SiteLayout.astro";
+import BlogFeedView from "../components/blog/BlogFeedView";
+import { categoryPath, fetchPosts } from "../wix/blog/posts";
+import { fetchBlogCategories, fetchBlogTags } from "../wix/blog/taxonomy";
+import type { BlogCategory, BlogTag, PostPage } from "../wix/blog/types";
+import { readFailureResponse } from "../wix/blog/errors";
+import type { Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const copy = {
+  en: { title: "Blog | Recovery House Medellín", description: "Practical guides for a calm, safe recovery after plastic surgery in Medellín, from the Recovery House Medellín team." },
+  fr: { title: "Blog | Recovery House Medellín", description: "Des guides pratiques pour une convalescence calme et sûre après une chirurgie esthétique à Medellín, par l'équipe de Recovery House Medellín." },
+  es: { title: "Blog | Recovery House Medellín", description: "Guías prácticas para una recuperación tranquila y segura después de una cirugía plástica en Medellín, del equipo de Recovery House Medellín." },
+}[lang];
+
+let page: PostPage;
+let categories: BlogCategory[];
+let tags: BlogTag[];
+try {
+  [page, categories, tags] = await Promise.all([fetchPosts({ language: lang }), fetchBlogCategories(), fetchBlogTags()]);
+} catch (e) {
+  return readFailureResponse(e, "The blog feed");
+}
+---
+
+<SiteLayout lang={lang} path="/blog" title={copy.title} description={copy.description}>
+  <div class="blog-page wrap">
+    <p class="kicker muted">Recovery House Medellín</p>
+    <h1 class="display blog-title">Blog</h1>
+    <BlogFeedView client:load initialPage={page} initialCategories={categories} initialTags={tags} categoryHref={categoryPath} />
+  </div>
+</SiteLayout>

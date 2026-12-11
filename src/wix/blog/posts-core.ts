@@ -267,6 +267,8 @@ export interface FetchPostsOptions {
   /** Server-side filters (first page only — the cursor carries them on later pages). */
   categoryId?: string | null;
   tagId?: string | null;
+  /** Only posts written in this language (e.g. "en"); first page only, like the other filters. */
+  language?: string | null;
 }
 
 /**
@@ -274,10 +276,11 @@ export interface FetchPostsOptions {
  * spells with .descending()/.hasSome()/.skipTo(). A cursor encodes the original filter+sort, so a
  * cursor request carries ONLY cursorPaging; the first page carries the sort and the filters.
  */
-export function feedQuery({ limit = 20, cursor, categoryId, tagId }: FetchPostsOptions = {}): Raw {
+export function feedQuery({ limit = 20, cursor, categoryId, tagId, language }: FetchPostsOptions = {}): Raw {
   if (cursor) return { cursorPaging: { limit, cursor } };
   const filter: Raw = {};
   if (categoryId) filter.categoryIds = { $hasSome: [categoryId] };
+  if (language) filter.language = { $eq: language };
   if (tagId) filter.tagIds = { $hasSome: [tagId] };
   return { ...(Object.keys(filter).length ? { filter } : {}), sort: FEED_SORT, cursorPaging: { limit } };
 }

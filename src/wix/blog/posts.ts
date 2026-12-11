@@ -48,7 +48,7 @@ async function withPageAuthors<T extends PostSummary>(items: T[]): Promise<T[]> 
  * to a visitor token — a "missing" post usually wasn't published, not a query bug. The builder
  * below spells posts-core's feedQuery: sort + filters on the first page, the cursor alone after.
  */
-export async function fetchPosts({ limit = 20, cursor, categoryId, tagId }: FetchPostsOptions = {}): Promise<PostPage> {
+export async function fetchPosts({ limit = 20, cursor, categoryId, tagId, language }: FetchPostsOptions = {}): Promise<PostPage> {
   let q = cardQuery().limit(limit);
   if (cursor) {
     // A cursor encodes the original filter+sort — re-sending them alongside it is rejected.
@@ -58,6 +58,7 @@ export async function fetchPosts({ limit = 20, cursor, categoryId, tagId }: Fetc
     q = q.descending("pinned").descending("firstPublishedDate");
     if (categoryId) q = q.hasSome("categoryIds", [categoryId]);
     if (tagId) q = q.hasSome("tagIds", [tagId]);
+    if (language) q = q.eq("language", language);
   }
   const res = await q.find();
   return {
