@@ -59,6 +59,9 @@ export default defineConfig({
     "/fr/services": "/fr/care",
     "/es/testimonials": "/es",
     "/fr/testimonials": "/fr",
+    "/fr/copy-of-home": "/fr",
+    "/es/copy-of-home": "/es",
+    "/blog-categories-sitemap.xml": "/sitemap.xml",
   },
   adapter: wixHostingAdapter(),
 

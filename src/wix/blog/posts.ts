@@ -81,6 +81,20 @@ export async function fetchPostBySlug(slug: string): Promise<PostDetail> {
   return detail;
 }
 
+/**
+ * Every translation of a post (the post itself included), as { language, slug }: the posts that
+ * share its translationId. Feeds the post page's hreflang links. Non-fatal: [] on failure.
+ */
+export async function fetchTranslations(translationId: string): Promise<{ language: string; slug: string }[]> {
+  if (!translationId) return [];
+  try {
+    const res = await cardQuery().eq("translationId", translationId).limit(10).find();
+    return (res.items ?? []).map((p: Raw) => ({ language: String(p.language ?? ""), slug: String(p.slug ?? "") })).filter((t: { language: string; slug: string }) => t.language && t.slug);
+  } catch {
+    return [];
+  }
+}
+
 /** Posts by id, as cards (order is the API's — callers restore their own). Non-fatal: [] on failure. */
 export async function fetchPostsByIds(ids: string[]): Promise<PostSummary[]> {
   if (!ids.length) return [];

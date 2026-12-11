@@ -12,7 +12,9 @@ import RichContent from "../../components/blog/RichContent";
 import PostLikeButton from "../../components/blog/PostLikeButton";
 import CommentsView from "../../components/blog/CommentsView";
 import { PostCard } from "../../components/blog/BlogFeedView";
-import { categoryPath, fetchPostBySlug, fetchRelatedPosts, postMetaLine, tagPath } from "../../wix/blog/posts";
+import { categoryPath, fetchPostBySlug, fetchRelatedPosts, fetchTranslations, postMetaLine, tagPath } from "../../wix/blog/posts";
+import { langs, SITE_URL } from "../../i18n/utils";
+import type { Lang } from "../../i18n/ui";
 import { fetchBlogCategories, fetchTagsByIds, inIdOrder } from "../../wix/blog/taxonomy";
 import type { BlogCategory, BlogTag, PostDetail, PostSummary } from "../../wix/blog/types";
 import { readFailureResponse } from "../../wix/blog/errors";
@@ -47,6 +49,7 @@ let post: PostDetail;
 let allCategories: BlogCategory[];
 let postTags: BlogTag[];
 let related: PostSummary[];
+let translations: { language: string; slug: string }[] = [];
 let seoTagsServiceConfig = null;
 try {
   [post, allCategories, seoTagsServiceConfig] = await Promise.all([
@@ -59,7 +62,7 @@ try {
     }).catch(() => null),
   ]);
   // Tags are read BY ID (a blog's tags run to hundreds); the related strip needs the post's ids.
-  [postTags, related] = await Promise.all([fetchTagsByIds(post.tagIds), fetchRelatedPosts(post)]);
+  [postTags, related, translations] = await Promise.all([fetchTagsByIds(post.tagIds), fetchRelatedPosts(post), fetchTranslations(post.translationId)]);
 } catch (e) {
   return readFailureResponse(e, `Blog post "${slug}"`);
 }
@@ -69,10 +72,24 @@ const postCategories = inIdOrder(post.categoryIds, allCategories);
 // One source of head tags: the SEO service when it resolved (it carries the owner's overrides);
 // otherwise the DTO's own seoTitle/seoDescription (override → title; override → excerpt → body).
 const head = seoTagsServiceConfig ? {} : { title: post.seoTitle, description: post.seoDescription };
+
+// The post's own language drives <html lang>, the nav and the hreflang links to its translations.
+const short = (code: string) => code.toLowerCase().split("-")[0];
+const lang: Lang = (langs as string[]).includes(short(post.language)) ? (short(post.language) as Lang) : "en";
+const postUrl = (s: string) => `${SITE_URL}/blog/${encodeURIComponent(s)}`;
+const alternates = translations
+  .filter((t) => (langs as string[]).includes(short(t.language)))
+  .map((t) => ({ hreflang: short(t.language), href: postUrl(t.slug) }));
+const xDefault = alternates.find((a) => a.hreflang === "en") ?? alternates.find((a) => a.hreflang === lang);
+// Related cards stay in the reader's language.
+related = related.filter((p) => !post.language || !p.language || short(p.language) === short(post.language));
+const relatedLabel = { en: "Related posts", fr: "Articles similaires", es: "Artículos relacionados" }[lang];
 ---
 
-<SiteLayout {...head} translated={false}>
+<SiteLayout {...head} lang={lang} path="/blog" translated={false}>
   <SEO.Tags seoTagsServiceConfig={seoTagsServiceConfig} slot="seo-tags" />
+  {alternates.length > 1 && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} slot="seo-tags" />)}
+  {alternates.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.href} slot="seo-tags" />}
   <div class="blog-page wrap">
 
   <article class="mx-auto max-w-3xl">
@@ -124,7 +141,7 @@ const head = seoTagsServiceConfig ? {} : { title: post.seoTitle, description: po
     {
       related.length > 0 && (
         <aside class="mt-14">
-          <h2 class="mb-6 text-lg font-semibold">Related posts</h2>
+          <h2 class="mb-6 text-lg font-semibold">{relatedLabel}</h2>
           <div class="grid grid-cols-1 gap-8 sm:grid-cols-3">
             {related.map((p) => (
               <PostCard post={p} />

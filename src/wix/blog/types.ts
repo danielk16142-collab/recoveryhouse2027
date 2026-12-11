@@ -28,6 +28,10 @@ export interface PostSummary {
   coverAlt: string;
   categoryIds: string[];
   tagIds: string[];
+  /** Language the post is written in ("en", "fr", "es"; "" when unknown). */
+  language: string;
+  /** Shared by every translation of one post ("" when none). */
+  translationId: string;
   /** The author's member id ("" when none). */
   authorId: string;
   /** The author's display name ("" when unresolved — render no byline then). */

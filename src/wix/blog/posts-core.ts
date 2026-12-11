@@ -218,6 +218,8 @@ export function toSummary(raw: Raw, imgSrc: ImgSrc): PostSummary {
     ...coverOf(raw, imgSrc),
     categoryIds: raw.categoryIds ?? [],
     tagIds: raw.tagIds ?? [],
+    language: raw.language ?? "",
+    translationId: raw.translationId ?? "",
     authorId: raw.memberId ?? "",
     authorName: "",
     authorAvatarUrl: "",

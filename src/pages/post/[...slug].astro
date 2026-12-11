@@ -1,5 +1,6 @@
 ---
-// Old Wix Editor blog addresses (/post/<slug>, /fr/post/<slug>, /es/post/<slug>) → /blog/<slug>
-const slug = Astro.params.slug ?? "";
+// Old Wix Editor blog addresses (/post/<slug>, /fr/post/<slug>, /es/post/<slug>) → /blog/<slug>.
+// The slug arrives decoded; encode each segment so accented slugs redirect as valid UTF-8 URLs.
+const slug = (Astro.params.slug ?? "").split("/").map(encodeURIComponent).join("/");
 return Astro.redirect(`/blog/${slug}`, 301);
 ---
