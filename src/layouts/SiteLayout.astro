@@ -154,9 +154,9 @@ const business = {
           </button>
         </div>
       </div>
-      <a href={wa(waGreeting[lang])} class="reserve-tab" target="_blank" rel="noopener" data-magnetic>
+      <a href={wa(waGreeting[lang])} class="reserve-tab" target="_blank" rel="noopener">
         <Icon name="whatsapp" />
-        <span class="roll"><span>{d.nav.reserve}</span><span aria-hidden="true">{d.nav.reserve}</span></span>
+        <span>{d.nav.reserve}</span>
       </a>
     </header>
 
@@ -264,7 +264,7 @@ const business = {
   }
   .site-header.is-scrolled { background: rgb(255 255 255 / .88); backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgb(62 73 135 / .08); }
   .site-header.is-hidden { transform: translateY(calc(-100% - 30px)); }
-  .header-inner { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; padding-right: calc(var(--gutter) + 9.5rem); }
+  .header-inner { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; padding-right: calc(var(--gutter) + 11.5rem); }
   .nav-side { display: flex; align-items: center; gap: clamp(1.25rem, 2vw, 2.25rem); }
   .nav-right { justify-content: flex-end; }
   .nav-right-links { display: flex; gap: clamp(1.25rem, 2vw, 2.25rem); }
@@ -281,16 +281,18 @@ const business = {
   .menu-lines i { height: 1px; background: currentColor; display: block; }
   .menu-lines i + i { width: 65%; justify-self: end; }
 
-  /* Reserve tab, top right (Vesuvio/Tasso "Book" tab) */
+  /* Reserve: a quiet pill, centred in the header bar */
   .reserve-tab {
-    position: absolute; top: 0; right: var(--gutter); height: calc(var(--header-h) + 14px);
-    display: inline-flex; align-items: flex-end; gap: 0.6rem; padding: 0 1.4rem 1.1rem;
-    background: var(--color-indigo); color: #fff; text-decoration: none;
-    border-radius: 0 0 999px 999px; font-size: 0.875rem; letter-spacing: 0.16em; text-transform: uppercase;
-    transition: height .6s var(--ease-out-expo), background-color .4s;
+    position: absolute; top: 50%; right: var(--gutter); transform: translateY(-50%);
+    display: inline-flex; align-items: center; gap: 0.55rem; height: 44px; padding: 0 1.3rem 0 1.1rem;
+    background: var(--color-indigo); color: #fff; text-decoration: none; border-radius: 999px;
+    font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap;
+    box-shadow: 0 6px 18px -8px rgb(62 73 135 / .55);
+    transition: background-color .35s var(--ease-soft), box-shadow .35s var(--ease-soft);
   }
-  .reserve-tab:hover { height: calc(var(--header-h) + 26px); }
-  .reserve-tab :global(svg) { width: 20px; height: 20px; margin-bottom: 1px; }
+  .reserve-tab:hover { background: var(--color-teal-deep); box-shadow: 0 8px 22px -8px rgb(0 142 145 / .6); }
+  .reserve-tab:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; }
+  .reserve-tab :global(svg) { width: 18px; height: 18px; flex: none; }
 
   @media (max-width: 1180px) {
     .header-inner { grid-template-columns: auto 1fr auto; padding-right: var(--gutter); }
