@@ -89,7 +89,7 @@ const pebbles = [
     {
       pebbles.map((p) => (
         <div class:list={["pebble", p.cls]} data-float={p.f} aria-hidden="true">
-          <Img name={p.src} alt="" sizes="20vw" class="img-cover" />
+          <Img name={p.src} alt="" sizes="(max-width: 700px) 90vw, 20vw" class="img-cover" />
         </div>
       ))
     }
@@ -146,12 +146,9 @@ const pebbles = [
     .feel { display: flex; flex-direction: column; align-items: center; min-height: 0; overflow: clip; padding-bottom: 4rem; }
     :global(.feel-bird) { position: static; transform: none; order: 0; margin-bottom: 1.5rem; }
     .feel-text { order: 1; margin-bottom: 3rem; }
-    .pebble { position: relative; inset: auto; order: 2; margin-top: -2.5rem; }
+    /* Each photo is laid out big and centred; motion.ts starts it small at one side and grows it */
+    .pebble { position: relative; inset: auto; order: 2; align-self: center; width: 84vw; margin-top: 6vw; }
     .pebble:first-of-type { margin-top: 0; }
-    .p1 { width: 62%; align-self: flex-start; }
-    .p2 { width: 44%; align-self: flex-end; }
-    .p3 { width: 52%; align-self: flex-start; margin-left: 10%; }
-    .p4 { width: 48%; align-self: flex-end; }
-    .p5 { width: 40%; align-self: center; }
+    .p3 { width: 68vw; }
   }
 </style>

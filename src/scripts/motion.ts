@@ -332,10 +332,13 @@ function initMotion() {
     const f = parseFloat(el.dataset.float || "20");
     const small = window.matchMedia("(max-width: 700px)").matches;
     if (small) {
-      // Phones: each photo rises in and grows as it scrolls up, then drifts up and fades at the top
+      // Phones: starts as a small circle at one side, grows to a big centred photo mid-screen,
+      // then shrinks and fades as it scrolls away
+      const side = $("[data-float]").indexOf(el) % 2 === 0 ? -1 : 1;
       gsap.timeline({ scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 }, defaults: { ease: "none" } })
-        .fromTo(el, { y: 90, scale: 0.6, opacity: 0.2 }, { y: 0, scale: 1, opacity: 1, duration: 0.55 })
-        .to(el, { y: -60, scale: 1.12, opacity: 0.15, duration: 0.45 });
+        .fromTo(el, { xPercent: side * 32, scale: 0.42, opacity: 0.35 }, { xPercent: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power1.out" })
+        .to(el, { duration: 0.12 })
+        .to(el, { scale: 0.7, opacity: 0, y: -40, duration: 0.38, ease: "power1.in" });
       return;
     }
     const tl = gsap.timeline({
