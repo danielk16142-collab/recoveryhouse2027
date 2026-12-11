@@ -44,8 +44,8 @@ const slides = ["terrace-guest", "garden-lawn", "lounge-garden", "pergola-house"
     </div>
 
     <h1 class="display hero-title">
-      <span class="hero-left" data-hero-left><span data-hero-rise class="block">{d.hero.titleA}</span></span>
-      <span class="hero-slot" aria-hidden="true"></span>
+      <span class="hero-left" data-hero-left><span data-hero-rise class="block">{d.hero.titleA}</span></span>{" "}
+      <span class="hero-slot" aria-hidden="true"></span>{" "}
       <span class="hero-right" data-hero-right><span data-hero-rise class="block"><span class="script">{d.hero.titleScript}</span></span></span>
     </h1>
 
@@ -86,15 +86,19 @@ const slides = ["terrace-guest", "garden-lawn", "lounge-garden", "pergola-house"
   .slide.is-on :global(img) { transform: scale(1); }
 
   .hero-title {
-    display: grid; grid-template-columns: 1fr var(--card-w) 1fr; align-items: center; gap: 2.5vw;
+    display: grid; grid-template-columns: minmax(0,1fr) var(--card-w) minmax(0,1fr); align-items: center; gap: 2.5vw;
     font-size: calc(min(6.2vw, 12svh) * var(--fit, 1)); line-height: 0.98; margin: 0;
     position: absolute; inset-inline: var(--gutter); top: calc(50% + 1.5rem); transform: translateY(-50%);
   }
-  .hero[data-lang="fr"] { --fit: 0.82; }
-  .hero[data-lang="es"] { --fit: 0.8; }
+  /* The title scales with its own column: --k is the longest word's fit per language (cqw of the column). */
+  .hero { --k: 19.5; --cap: 12svh; }
+  .hero[data-lang="fr"] { --k: 12; }
+  .hero[data-lang="es"] { --k: 13; }
+  .hero-left, .hero-right { container-type: inline-size; }
+  .hero-left .block { font-size: min(calc(var(--k) * 1cqw), var(--cap)); }
   .hero-left { text-align: right; }
   .hero-right { text-align: left; }
-  .hero-right .script { font-size: 1.35em; line-height: 1; padding-right: 0.1em; }
+  .hero-right .script { font-size: min(calc(var(--k) * 1.15cqw), calc(var(--cap) * 1.15)); line-height: 1; padding-right: 0.1em; white-space: nowrap; }
   .hero-slot { height: var(--card-h); }
 
   .hero-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
@@ -113,7 +117,7 @@ const slides = ["terrace-guest", "garden-lawn", "lounge-garden", "pergola-house"
     .hero-stage { min-height: auto; display: flex; flex-direction: column; gap: 1.75rem; padding-bottom: 3rem; }
     .hero-top { align-items: flex-start; text-align: left; }
     .hero-title { position: static; transform: none; display: block; font-size: calc(min(14vw, 5.5rem) * var(--fit, 1)); }
-    .hero[data-lang="fr"], .hero[data-lang="es"] { --fit: 0.9; }
+    .hero { --cap: 5.5rem; }
     .hero-left, .hero-right { display: block; text-align: left; }
     .hero-right { padding-left: 0.12em; }
     .hero-slot { display: none; }

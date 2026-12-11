@@ -28,7 +28,7 @@ export const pages = {
 /** <title> and meta description per page and language. */
 export const meta: Record<Lang, Record<string, [string, string]>> = {
   en: {
-    "/": ["Recovery House Medellín · Post-operative recovery house in El Poblado", "Recover after plastic surgery in a private, peaceful house in El Poblado, Medellín: 24/7 nursing assistance, chef-prepared nutrition, laundry and transport. See our packages and reserve on WhatsApp."],
+    "/": ["Recovery House in Medellín · Post-operative care in El Poblado", "A private recovery house in Medellín (El Poblado) for after plastic surgery: 24/7 nursing assistance, chef-prepared nutrition, laundry and transport. See our packages and reserve on WhatsApp."],
     "/packages": ["Packages & prices · Recovery House Medellín", "Post-operative recovery packages in El Poblado, Medellín: 390.000 COP per day for 3 to 19 days, 370.000 COP per day for 20 days or more. Everything included, reserved on WhatsApp."],
     "/the-house": ["The house in El Poblado · Recovery House Medellín", "Private rooms with their own bathroom, gardens and terraces in El Poblado, Medellín. See the recovery house where you'll rest after surgery."],
     "/care": ["Post-operative care services · Recovery House Medellín", "24/7 nursing assistance, post-operative nutrition by our chefs, laundry and transportation: how we care for you after surgery in Medellín."],
@@ -38,7 +38,7 @@ export const meta: Record<Lang, Record<string, [string, string]>> = {
     "/terms": ["Policies and conditions · Recovery House Medellín", "Reservation, cancellation, payment, liability and privacy policies of Recovery House Medellín."],
   },
   fr: {
-    "/": ["Recovery House Medellín · Maison de convalescence post-opératoire à El Poblado", "Récupérez après une chirurgie esthétique dans une maison privée et paisible à El Poblado, Medellín : assistance infirmière 24 h/24, repas de nos chefs, blanchisserie et transport. Forfaits et réservation sur WhatsApp."],
+    "/": ["Maison de convalescence à Medellín · Recovery House, El Poblado", "Récupérez après une chirurgie esthétique dans une maison privée et paisible à El Poblado, Medellín : assistance infirmière 24 h/24, repas de nos chefs, blanchisserie et transport. Forfaits et réservation sur WhatsApp."],
     "/packages": ["Forfaits et tarifs · Recovery House Medellín", "Forfaits de convalescence à El Poblado, Medellín : 390.000 COP par jour de 3 à 19 jours, 370.000 COP par jour à partir de 20 jours. Tout compris, réservation sur WhatsApp."],
     "/the-house": ["La maison à El Poblado · Recovery House Medellín", "Chambres privées avec salle de bain, jardins et terrasses à El Poblado, Medellín. Découvrez la maison où vous vous reposerez après votre chirurgie."],
     "/care": ["Soins post-opératoires · Recovery House Medellín", "Assistance infirmière 24 h/24, nutrition post-opératoire, blanchisserie et transport : comment nous prenons soin de vous après votre chirurgie à Medellín."],
@@ -48,7 +48,7 @@ export const meta: Record<Lang, Record<string, [string, string]>> = {
     "/terms": ["Politiques et conditions · Recovery House Medellín", "Politiques de réservation, d'annulation, de paiement, de responsabilité et de confidentialité de Recovery House Medellín."],
   },
   es: {
-    "/": ["Recovery House Medellín · Casa de recuperación postoperatoria en El Poblado", "Recupérate después de tu cirugía plástica en una casa privada y tranquila en El Poblado, Medellín: enfermería 24/7, nutrición de nuestros chefs, lavandería y transporte. Paquetes y reservas por WhatsApp."],
+    "/": ["Casa de recuperación en Medellín · Recovery House, El Poblado", "Recupérate después de tu cirugía plástica en una casa privada y tranquila en El Poblado, Medellín: enfermería 24/7, nutrición de nuestros chefs, lavandería y transporte. Paquetes y reservas por WhatsApp."],
     "/packages": ["Paquetes y precios · Recovery House Medellín", "Paquetes de recuperación postoperatoria en El Poblado, Medellín: 390.000 COP por día de 3 a 19 días, 370.000 COP por día desde 20 días. Todo incluido, reserva por WhatsApp."],
     "/the-house": ["La casa en El Poblado · Recovery House Medellín", "Habitaciones privadas con baño, jardines y terrazas en El Poblado, Medellín. Conoce la casa donde descansarás después de tu cirugía."],
     "/care": ["Cuidados postoperatorios · Recovery House Medellín", "Enfermería 24/7, nutrición postoperatoria de nuestros chefs, lavandería y transporte: así te cuidamos después de tu cirugía en Medellín."],
